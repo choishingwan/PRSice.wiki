@@ -6,3 +6,4 @@
 #Instructions
 1. [[Running PRSice | Running PRSice]]
 2. [[Pathway/Set based analysis | PRSet]]
+3. [[Partitioning of the Genome | PRSlice]]
