@@ -20,7 +20,7 @@ We have updated the code of PRSice. Here are a list of important changes when co
 3. We have not implemented the PCA/MDS function
 
 #TL;DR
-For the impatience:
+For the impatient:
 ##Binary Trait
 Assume your PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
 ``` bash
@@ -51,8 +51,8 @@ Rscript PRSice.R --dir . \
 ##Base Data set
 Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype. 
 If you are using output from PLINK, then please make sure there is a column for the effect allele (A1) and specify it with `--A1` option. 
-On the other hand, if you are other form of output, then you should provide the columns header using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options.
-For PRSice to run, the base file must contain the effect allele (--A1), effect size esitimates (--stat), p-value for association (--pvalue), and the snp id (--snp).
+On the other hand, if you are using another form of output, then you can provide the column headers using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options (or else change the headers in the file directly).
+For PRSice to run, the base file must contain the effect allele (--A1), effect size estimates (--stat), p-value for association (--pvalue), and the snp id (--snp).
 
 If the input file does not contain the column header, then you can specify the column using their index (start counting from 0) with the `--index` flag. 
 
@@ -61,7 +61,7 @@ e.g. if the first column of the file contains the p-value information, you can u
 --pvalue 0 --index
 ``
 
-An example for the input file can be:
+Below is an example input file:
 
 |SNP|CHR|BP|A1|A2|OR|SE|P
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
