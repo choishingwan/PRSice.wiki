@@ -1,5 +1,5 @@
 #Contents
-1. [Comparing with previous version](#comparing-with-previous-version)
+1. [Differences from previous version](#comparing-with-previous-version)
 2. [Too long; Don't Read](#tl;dr)
   1. [Binary Traits](#binary-traits)
   2. [Quantitative Traits](#quantitative-traits)
@@ -12,7 +12,7 @@
   2. [PRS model-fit](#prs-model-fit)
   3. [Scores for each Individual](#scores-for-each-individual)
 
-#Comparing with previous version
+#Differences from previous version
 We have updated the code of PRSice. Here are a list of important changes when compared to previous version:
 
 1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
