@@ -114,4 +114,4 @@ A file containing PRS for each individual at the best-fit PRS named
 Please note, if ``--all` options is used, the PRS for each individual at all threshold will be given. 
 In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
 
-*Note: PRSice also supports multiple base data sets and multiple phenotypes for target data. For more details on the options used to implement this, see below.*
+*Note: PRSice also supports multiple base data sets and multiple phenotypes for target data. For more details on the options used to implement this, see [[here|Detail on command line options]].*
