@@ -19,7 +19,7 @@ If you use PRSice,, please cite
 PRSice: Polygenic Risk Score software, Euesden, Lewis, O'Reilly, Bioinformatics (2015) 31 (9):1466-1468 
 ```
 
-##Author
+##Authors
 For more details on the authors, see: 
 
 - [Dr Jack Euesden](https://kclpure.kcl.ac.uk/portal/en/persons/jack-euesden(972d61b2-89c6-4777-8969-7d88b0c0ece5).html)
