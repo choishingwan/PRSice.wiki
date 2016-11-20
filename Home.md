@@ -15,7 +15,7 @@ This wiki should contain all the basic instruction for the use of PRSice.
 Shall you have any problems, please feel free to start an issue [here](https://github.com/choishingwan/PRSice/issues) or visit our [google group](https://groups.google.com/forum/#!forum/prsice)
 
 ##Citation
-If you use PRSice,, please cite
+If you use PRSice, then please cite:
 ```
 PRSice: Polygenic Risk Score software, Euesden, Lewis, O'Reilly, Bioinformatics (2015) 31 (9):1466-1468 
 ```
