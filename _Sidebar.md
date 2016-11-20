@@ -6,5 +6,5 @@
 #Instructions
 1. [[Running PRSice | Running PRSice]]
 2. [[Command line options | Command line options]]
-3. [[Pathway/Set based analysis | PRSet]]
-4. [[Partitioning of the Genome | PRSlice]]
+3. [[PRSet: Pathway/Set analyses | PRSet]]
+4. [[PRSlice: sliced-genome analysis | PRSlice]]
