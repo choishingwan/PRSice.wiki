@@ -1,2 +1,5 @@
 #PRSice Wiki
-This wiki contain all the basic instruction for the use of PRSice
+1. [What is PRSice](What)
+2. What is PRSice for
+
+##What is PRSice
