@@ -29,7 +29,7 @@ For more details on the authors, see:
 
 - [Dr Paul O'Reilly](http://www.pauloreilly.info/)
 
-The new version of PRSice has a dramatic speed-up (mainly down to C++ code), reduced storage requirements, and was written by:
+The new version of PRSice has a dramatic speed-up (mainly due to C++ code), reduced storage requirements, and was written by:
 
 - [Dr Shing Wan Choi](https://github.com/choishingwan)
 
