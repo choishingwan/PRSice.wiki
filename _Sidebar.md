@@ -1,4 +1,8 @@
-#Introduction
-1. [[Getting Started|Getting Started]]
-2. 
+#Background
+1. [[Home | Home]]
+2. [[Getting Started|Getting Started]]
+3. [[Change Log | Change Log]]
+
 #Instructions
+1. [[Running PRSice | Running PRSice]]
+2. [[Pathway/Set based analysis | PRSet]]
