@@ -34,6 +34,6 @@ The new version of PRSice has a dramatic speed-up (mainly due to C++ code), redu
 - [Dr Shing Wan Choi](https://github.com/choishingwan)
 
 ##Acknowledgement
-PRSice is a software package written in R and C++. 
+PRSice is a software package written in C++ (main) and R (plotting). 
 Codes for clumping arebased on works of [Shaun Purcell](http://pngu.mgh.harvard.edu/~purcell/plink/) and [Christopher Chang](https://github.com/chrchang/plink-ng).
 [Boost library](http://www.boost.org/) and [Eigen C++](eigen.tuxfamily.org) are also used. 
