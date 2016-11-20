@@ -35,5 +35,5 @@ The new version of PRSice has a dramatic speed-up (mainly due to C++ code), redu
 
 ##Acknowledgement
 PRSice is a software package written in C++ (main) and R (plotting). 
-The code for clumping is based on code by [Shaun Purcell](http://pngu.mgh.harvard.edu/~purcell/plink/) and [Christopher Chang](https://github.com/chrchang/plink-ng).
+The code for clumping is based on code by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software).
 [Boost library](http://www.boost.org/) and [Eigen C++](eigen.tuxfamily.org) are also used. 
