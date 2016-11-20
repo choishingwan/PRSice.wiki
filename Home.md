@@ -1,12 +1,17 @@
-#PRSice Wiki
-1. What is PRSice?
-2. Citation
-3. Authors
+#PRSice: Polygenic Risk Score software
+1. [What is PRSice?](#what-is-prsice)
+2. [Support](#support)
+3. [Citation](#citation)
+4. [Authors](authors)
 
 ##What is PRSice
 PRSice (pronounced 'precise') is a software package for calculating, applying, evaluating and plotting the results of polygenic risk scores (PRS). PRSice can run at high-resolution to provide the best-fit PRS as well as provide results calculated at broad P-value thresholds, illustrating results corresponding to either (see below), can thin SNPs according to linkage disequilibrium and P-value ("clumping"), handles genotyped and imputed data, can calculate and incorporate ancestry-informative variables, and can be applied across multiple traits in a single run.
 
 Based on a permutation study we estimate a significance threshold of P = 0.001 for high-resolution PRS analyses - the work on this is included in our [Bioinformatics paper](http://bioinformatics.oxfordjournals.org/content/31/9/1466.full) on PRSice.
+
+##Support
+This wiki should contain all the basic instruction for the use of PRSice. 
+Shall you have any problems, please feel free to start an issue [here](https://github.com/choishingwan/PRSice/issues) or visit our [google group](https://groups.google.com/forum/#!forum/prsice)
 
 ##Citation
 If you use PRSice,, please cite
