@@ -1,5 +1,5 @@
 #Contents
-1. [Differences from previous version](#comparing-with-previous-version)
+1. [Differences from previous version of PRSice](#comparing-with-previous-version)
 2. [Too long; Don't Read](#tl;dr)
   1. [Binary Traits](#binary-traits)
   2. [Quantitative Traits](#quantitative-traits)
@@ -13,7 +13,7 @@
   3. [Scores for each Individual](#scores-for-each-individual)
 
 #Differences from previous version
-We have updated the code of PRSice. Here are a list of important changes when compared to previous version:
+We have updated the code of PRSice. Here are a list of important changes from the previous version:
 
 1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
 2. `.` in parameters are changed to `_` instead. e.g. `binary.target` becomes `binary_target`
