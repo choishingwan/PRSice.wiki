@@ -80,9 +80,9 @@ If you are using the gtf file from Ensembl, then most likely your gtf file will 
 ##Bed Files
 Finally, it is also possible to provide a bed file. A bed file must contain a minimum of 3 columns where they must be
 
-* **chrom** - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
-* **chromStart** - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
-* **chromEnd** - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99.
+1. **chrom** - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
+2. **chromStart** - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
+3. **chromEnd** - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99.
 
 PRSice will read in any number of bed files (separated only by comma) and use the file names as the name of the gene set. 
 
@@ -91,7 +91,9 @@ PRSice will read in any number of bed files (separated only by comma) and use th
 #Output Data
 PRSet will output the basic [PRSice | Running PRSice]] output for the base set, which is a set that contain all the SNPs. 
 In addition, a file call [Name].[Base Name].prset will be provided. Which should provide the best PRS model fit information for each set. 
+
 The file should contain six fields:
+
 1. Region - The name of the set
 2. Threshold - The best threshold for this set
 3. R2 - The R2 for the set at the best threshold
