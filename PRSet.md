@@ -39,3 +39,4 @@ Rscript PRSice.R --dir . \
 </pre>
 
 #Tutorial
+Here, we will focus on the msigdb scenario as we believe that should be the most common use case. 
