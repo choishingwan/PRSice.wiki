@@ -9,7 +9,8 @@ Another new feature of PRSice is PRSlice, which perform partitioning of the geno
 Running PRSlice is very simple. All you need to do is to provide an additional parameter **--prslice**.
 
 For example, using the binary trait toy data, we can run PRSlice with a 5MB window size using the following command
-``` bash
+
+<pre>
 Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice
 --base TOY_BASE_GWAS.assoc \
@@ -17,8 +18,6 @@ Rscript PRSice.R --dir . \
 --target_is_binary T \
 --thread 1 \
 --full \
-<pre>
 <b>--prslice 5000</b> \
-</pre>
 --fastscore 
-```
+</pre>
