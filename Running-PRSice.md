@@ -21,7 +21,7 @@ We have updated the code of PRSice. Here are a list of important changes from th
 
 #TL;DR
 For the impatient:
-##Binary Trait
+##Binary Traits
 Assume your PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
 ``` bash
 Rscript PRSice.R --dir . \
