@@ -95,10 +95,10 @@ You must provide the path to the PRSice executable file.
 
 #Outputs
 ##Figures
-* A bar plot [Name]_BARPLOT_[date].png , where [date] is today’s date and [Name] is the output name specified using `--output`, is generated, displaying the model fit of the PRS at different broad P-value threshold. 
-* A high-resolution plot named [Name]_HIGH-RES_PLOT_[date].png , where [date] is today’s date, displaying the model fit of PRS calculated at a large number Pvalue thresholds. A green line connects points showing the model fit at the broad
+* A bar plot [Name]\_BARPLOT\_[date].png , where [date] is today’s date and [Name] is the output name specified using `--output`, is generated, displaying the model fit of the PRS at different broad P-value threshold. 
+* A high-resolution plot named [Name]\_HIGH-RES_PLOT\_[date].png , where [date] is today’s date, displaying the model fit of PRS calculated at a large number Pvalue thresholds. A green line connects points showing the model fit at the broad
 P-value thresholds used in the corresponding bar plot.
-* Quantile plots may also be optionally drawn to illustrate the effect of increasing score on predicted risk of phenotype. These will be named [Name]_QUANTILES_PLOT.png; To output the quantile plot, please use the `--quantile [number of quantile]` option.
+* Quantile plots may also be optionally drawn to illustrate the effect of increasing score on predicted risk of phenotype. These will be named [Name]\_QUANTILES\_PLOT.png; To output the quantile plot, please use the `--quantile [number of quantile]` option.
 
 ## PRS model-fit
 A file containing the PRS model fit across thresholds is named [Name].[Base Name].Base.prsice; this is stored as 
