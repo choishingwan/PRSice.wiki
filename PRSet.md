@@ -7,6 +7,31 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
 #Tl;DR
 For the impatience
 ## With MSigDB data
+Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working in ($HOME)/PRSice, with the msigdb file (set.txt) downloaded from [here](http://software.broadinstitute.org/gsea/msigdb/) and a gene gtf file (gene.gtf) from [Ensemble](http://www.ensembl.org/index.html)
+
 ```bash
-cd
+Rscript PRSice.R --dir . \
+--prsice ./bin/PRSice
+--base TOY_BASE_GWAS.assoc \
+--target TOY_TARGET_DATA \
+--target_is_binary T \
+--thread 1 \
+--full \
+--gtf gene.gtf \
+--msigdb set.txt
+--fastscore 
+```
+
+## With MSigDB data
+Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working in ($HOME)/PRSice, with bed files A.bed and B.bed
+```bash
+Rscript PRSice.R --dir . \
+--prsice ./bin/PRSice
+--base TOY_BASE_GWAS.assoc \
+--target TOY_TARGET_DATA \
+--target_is_binary T \
+--thread 1 \
+--full \
+--bed A.bed,B.bed \
+--fastscore 
 ```
