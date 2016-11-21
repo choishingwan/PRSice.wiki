@@ -101,7 +101,9 @@ The file should contain six fields:
 5. P - The p-value of the model
 6. Num_SNP - Number of SNPs included in the model
 
-However, if user used the **--print--all** option, the full set of PRSice output will be provided for each individual set (*WARNING: When large amount of sets are included, this will generate a huge amount of files*).
+However, if user used the **--print--all** option, the full set of PRSice output will be provided for each individual set 
+
+>WARNING: When large amount of sets are included, this will generate a huge amount of files
 
 #Options
 ##Proxy PRSet
