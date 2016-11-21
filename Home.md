@@ -16,9 +16,9 @@ Shall you have any problems, please feel free to start an issue [here](https://g
 
 ##Citation
 If you use PRSice, then please cite:
-```
+<pre>
 PRSice: Polygenic Risk Score software, Euesden, Lewis, O'Reilly, Bioinformatics (2015) 31 (9):1466-1468 
-```
+</pre>
 
 ##Authors
 For more details on the authors, see: 
