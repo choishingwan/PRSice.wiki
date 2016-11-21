@@ -9,7 +9,6 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
   3. [Bed Files](#bed-file)
 3. [Output Data](#output-data)
 4. [Options](#options)
-5. [Step by Step Tutorial](#tutorial)
 
 #Tl;DR
 For the impatience
