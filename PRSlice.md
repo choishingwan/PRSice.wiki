@@ -17,6 +17,8 @@ Rscript PRSice.R --dir . \
 --target_is_binary T \
 --thread 1 \
 --full \
---prslice 5000 \
+<pre>
+<b>--prslice 5000</b> \
+</pre>
 --fastscore 
 ```
