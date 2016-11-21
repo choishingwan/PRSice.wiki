@@ -17,8 +17,8 @@ Rscript PRSice.R --dir . \
 --target_is_binary T \
 --thread 1 \
 --full \
-<b>--gtf gene.gtf<\b> \
-<b>--msigdb set.txt<\b> \
+<b>--gtf gene.gtf </b> \
+<b>--msigdb set.txt</b> \
 --fastscore 
 </pre>
 
