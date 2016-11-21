@@ -2,7 +2,7 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
 # Contents
 1. [Too Long Don't Read](#tl;dr)
   1. [With MSigDB data](#with-msigdb-data)
-  2. With Bed files
+  2. [With Bed files](#with-bed-files)
 
 #Tl;DR
 For the impatience
@@ -22,7 +22,7 @@ Rscript PRSice.R --dir . \
 --fastscore 
 ```
 
-## With MSigDB data
+## With Bed Files
 Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working in ($HOME)/PRSice, with bed files A.bed and B.bed
 ```bash
 Rscript PRSice.R --dir . \
