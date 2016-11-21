@@ -89,7 +89,17 @@ PRSice will read in any number of bed files (separated only by comma) and use th
 >NOTE: An annoying feature of bed file is that it starts with 0. So do remember to -1 from the region start when you build your own bed file from scratch. 
 
 #Output Data
-Most of the output of PRSet are the same as [PRSice](#running-prsice)
+PRSet will output the basic [PRSice | Running PRSice]] output for the base set, which is a set that contain all the SNPs. 
+In addition, a file call [Name].[Base Name].prset will be provided. Which should provide the best PRS model fit information for each set. 
+The file should contain six fields:
+1. Region - The name of the set
+2. Threshold - The best threshold for this set
+3. R2 - The R2 for the set at the best threshold
+4. Coefficient - The coefficient for the set at the best threshold
+5. P - The p-value of the model
+6. Num_SNP - Number of SNPs included in the model
+
+However, if user used the **--print--all** option, the full set of PRSice output will be provided for each individual set (*WARNING: When large amount of sets are included, this will generate a huge amount of files*).
 
 #Options
 ##Proxy PRSet
