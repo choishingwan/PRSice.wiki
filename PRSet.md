@@ -4,6 +4,13 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
   1. [With MSigDB data](#with-msigdb-data)
   2. [With Bed files](#with-bed-files)
 2. [Step by Step Tutorial](#tutorial)
+  1. [Input Data](#input-data)
+    1. [MSigDB](#msigdb)
+    2. [Gene GTF](#gene-gtf)
+    3. [Bed Files](#bed-file)
+  2. [Options](#options)
+  3. [Output Data](#output-data)
+
 
 #Tl;DR
 For the impatience
