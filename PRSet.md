@@ -3,6 +3,7 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
 1. [Too Long Don't Read](#tl;dr)
   1. [With MSigDB data](#with-msigdb-data)
   2. [With Bed files](#with-bed-files)
+2. [Step by Step Tutorial](#tutorial)
 
 #Tl;DR
 For the impatience
@@ -36,3 +37,5 @@ Rscript PRSice.R --dir . \
 <b>--bed A.bed,B.bed</b> \
 --fastscore 
 </pre>
+
+#Tutorial
