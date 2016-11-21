@@ -3,14 +3,13 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
 1. [Too Long Don't Read](#tl;dr)
   1. [With MSigDB data](#with-msigdb-data)
   2. [With Bed files](#with-bed-files)
+2. [Input Data](#input-data)
+  1. [MSigDB](#msigdb)
+  2. [Gene GTF](#gene-gtf)
+  3. [Bed Files](#bed-file)
+3. [Options](#options)
+4. [Output Data](#output-data)
 2. [Step by Step Tutorial](#tutorial)
-  1. [Input Data](#input-data)
-    1. [MSigDB](#msigdb)
-    2. [Gene GTF](#gene-gtf)
-    3. [Bed Files](#bed-file)
-  2. [Options](#options)
-  3. [Output Data](#output-data)
-
 
 #Tl;DR
 For the impatience
@@ -45,5 +44,51 @@ Rscript PRSice.R --dir . \
 --fastscore 
 </pre>
 
+
+#Input Data
+##MSigDB
+One simple way to obtain gene sets or pathway is through the [MSigDB](http://software.broadinstitute.org/gsea/msigdb/).
+After registration in [here](http://software.broadinstitute.org/gsea/login.jsp;jsessionid=EEFB5FCE8B9B285B2F789B46B388A647#msigdb), you can download different gene sets curated by the Broad Institute. 
+Alternatively, you can also provide your own gene sets in the msigdb format. 
+
+The msigdb format is simply a tab/space delimited text file where each line correspond to a single gene set following by Gene IDs:
+
+<pre>
+[Set A] [Gene 1] [Gene 2] ...
+[Set B] [Gene 1] [Gene 2] ...
+</pre>
+
+Sometimes, the msigdb file might store the URL for the gene set on the second column which users can safely ignore.
+
+e.g. Input like this are also ok
+<pre>
+[Set A] [url for set A] [Gene 1] [Gene 2] ...
+</pre>
+
+However, the main problem with MSigDB input is that they only provide the gene id. Therefore it is difficult to tell whether a SNPs fall within the gene set. Thus, when using the MSigDB file, a gtf file is required which will inform PRSice whether if the SNP fall within the gene region.
+
+##Gene GTF
+In order for PRSice to know whether if a SNP is within a Gene, we need information on the gene location.
+A good source of gtf file will be from the Ensemble. 
+You can download the gtf file for Human [here](ftp://ftp.ensembl.org/pub/release-86/gtf/homo_sapiens) (GRCh38.p7).
+
+PRSice will look for any regions with feature **exon**, **gene**, **protein_coding** or **CDS** (*case sensitive*) and any regions without these features will be ignored. 
+If you are using the gtf file from Ensembl, then most likely your gtf file will be of the correct format.
+
+> NOTE: For those who are unfamiliar, different version of the genome might differ slightly in their coordinates. Therefore it is vital to ensure all the files are originated from the same genome build
+
+##Bed Files
+Finally, it is also possible to provide a bed file. A bed file must contain a minimum of 3 columns where they must be
+
+* **chrom** - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
+* **chromStart** - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
+* **chromEnd** - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99.
+
+PRSice will read in any number of bed files (separated only by comma) and use the file names as the name of the gene set. 
+
+>NOTE: An annoying feature of bed file is that it starts with 0. So do remember to -1 from the region start when you build your own bed file from scratch. 
+
+#Options
+There are a number of options that are specific to PRSet. 
+
 #Tutorial
-Here, we will focus on the msigdb scenario as we believe that should be the most common use case. 
