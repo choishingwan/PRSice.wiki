@@ -7,9 +7,9 @@ A new feature of PRSice is the ability to perform set base/pathway based analysi
   1. [MSigDB](#msigdb)
   2. [Gene GTF](#gene-gtf)
   3. [Bed Files](#bed-file)
-3. [Options](#options)
-4. [Output Data](#output-data)
-2. [Step by Step Tutorial](#tutorial)
+3. [Output Data](#output-data)
+4. [Options](#options)
+5. [Step by Step Tutorial](#tutorial)
 
 #Tl;DR
 For the impatience
@@ -88,7 +88,21 @@ PRSice will read in any number of bed files (separated only by comma) and use th
 
 >NOTE: An annoying feature of bed file is that it starts with 0. So do remember to -1 from the region start when you build your own bed file from scratch. 
 
+#Output Data
+Most of the output of PRSet are the same as [PRSice](#running-prsice)
+
 #Options
-There are a number of options that are specific to PRSet. 
+##Proxy PRSet
+>WARNING: This function is completely untested
+
+One complication in PRSet is the definition of whether a SNP is within a region or not. 
+The default option of PRSet is to only include SNPs that are physically within the target region. 
+However, it is also likely for SNPs out side the region to influence functions of the set. 
+Therefore we provide the **--proxy** option. Essentially, this provide a soft cutoff as to whether a SNP belongs to the region.
+For example, when user define **--proxy 0.8**, if LD between SNP A and SNP B is more than 0.8, then SNP A will be considered to be within the same regions as SNP B and vice versa.
+
+##Printing All Results
+Currently, PRSet will only provide a summery result for each sets, except the *base* set which contains all the SNPs. 
+If you would like to obtain the PRSice results for each individual sets, then you will need to use the **--print_all** option.
 
 #Tutorial
