@@ -117,5 +117,3 @@ For example, when user define **--proxy 0.8**, if LD between SNP A and SNP B is 
 ##Printing All Results
 Currently, PRSet will only provide a summery result for each sets, except the *base* set which contains all the SNPs. 
 If you would like to obtain the PRSice results for each individual sets, then you will need to use the **--print_all** option.
-
-#Tutorial
