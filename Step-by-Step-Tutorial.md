@@ -1,1 +1,91 @@
-#Content
+#Contents
+1. [Preparation](#preparation)
+  1. [Before you start](#before-you-start)
+  2. [Required Input](#required-input)
+  3. [Quality Control](#quality-control)
+2. 
+
+# Preparation
+In this chapter, we will go through a check list of what data you should provide for PRSice
+##Before you start
+Before you start, we need to make sure you have all the required files for PRSice to run:
+
+1. Are you using Linux / Mac or Windows?
+  - **Linux** You can download the binary file directly from [here](https://github.com/choishingwan/PRSice/releases)
+
+  - **Mac** You can download the source code from [here](https://github.com/choishingwan/PRSice/releases)
+
+  - **Windows** Sorry, we currently does not support windows. 
+
+  > NOTE: If you are good with computer, e.g. know how to setup MinGW in windows, then in theory you can still use PRSice in windows. It is just that the setup is too complicated for us to cover it in the tutorial.
+
+2. Do you download the source code or binary file?
+  - **Binary File** - you don't have to do anything
+  - **Source Code** - you will need to compile the executable following instructions [[here | Getting Started]]
+
+  > NOTE: if you download the tar file, you can decompress it using *tar -xzvf PRSice.tar.gz*
+
+3. Do you have R installed?
+
+   You can find out by typing `R --version`. If you get the R messages, then you are good to go.
+   > NOTE: If you don't want any plots, then you can directly use the PRSice executable instead of the Rscript as the Rscript is only for plotting.
+
+##Required Input
+Now you have make R and PRSice setup, you will need to check your input
+
+First, we will start off with the command and as we go through the check list, we will append each additional option to the command
+``` bash
+Rscript PRSice.R \
+--dir . \
+--prsice PRSice
+```
+Here, we assume you are working in the directory which contain both the PRSice Rscript (PRSice.R) and the PRSice C++ executable (PRSice). The above command told the Rscript where the script are located. The **--dir** option is used such that any missing packages will be installed in the current directory.
+
+### Base file(s)
+1. Read your base file, and record down the header of the base file, you must have the following columns for PRSice to work
+  1. **SNP ID** - This is required to match the base file to the target file and should be provided to the **--snp** option
+  2. **P-value** - This is required for clumping and should be provided to the **--pvalue** option
+  3. **Stat** - This is required for calculating the Polygenic Score and should be provided to the **--stat** option
+  4. **Effect Allele** - This is required so that we can perform flipping. The column name should be provided to the **--A1** option
+  5. *Chromosome*, *BP* - These are only required if PRSet or PRSlice is used as they provide information of the location of the SNP. They should be provided using **--chr** and **--bp** option respectively.
+
+2. Do you have multiple base files?
+
+  If you have multiple base files, it might be a good idea to use the **--index** option as this allow you to have slightly different header name for each case file. However, it does require all the base files have the same column position. 
+  > NOTE: IMHO, it is usually better for you to run each base files separately. This not only allow you a bigger flexibility as to the base file formatting, it might also speed up the analysis as you can run multiple instance of PRSice in parallel. 
+
+3. Is your base file based on quantitative or case control study?
+
+  - **Quantitative** - Use **--beta T**
+  - **Case Control** - Use **--beta F**
+
+Now after performing the above checks, your command will become (Do replace anything within the [] to the appropriate information)
+
+``` bash
+Rscript PRSice.R \
+--dir . \
+--prsice PRSice \
+--base [base file] \
+--beta [T/F] \
+--snp [Name of column containing the SNP id] \
+--A1 [Name of column containing the effect allele] \
+--stat [Name of column containing the statistics] \
+--pvalue [Name of column containing the p-value]
+```
+
+if you have multiple base file (let's say 2), the command should be 
+
+``` bash
+Rscript PRSice.R \
+--dir . \
+--prsice PRSice \
+--base [base file],[base file] \
+--beta [T/F],[T/F] \
+--snp [Index of column containing the SNP id] \
+--A1 [Index of column containing the effect allele] \
+--stat [Index of column containing the statistics] \
+--pvalue [Index of column containing the p-value] \
+--index
+```
+
+###Target file
