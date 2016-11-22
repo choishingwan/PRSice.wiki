@@ -21,3 +21,28 @@ Rscript PRSice.R --dir . \
 <b>--prslice 5000</b> \
 --fastscore 
 </pre>
+
+Three output files will be generated:
+
+1. [Name].[Base Name].best
+
+  This file contain the PRS score for each individual at the best PRSlice threshold
+
+2. [Name].[Base Name].prslice
+
+  This file provide the full PRSlice result and should come with 5 fields:
+  1. **Num_Windows** Number of sliced window included in the model
+  2. **R2** The R2 of the model
+  3. **Coefficient** The coefficient of the model
+  4. **P** The P-value of the model 
+  5. **Num_SNP** Total number of SNPs included in the model
+
+3. [Name].[Base Name].window
+
+  This file provide the best **PRSice** threshold information for each individual windows and should contain 5 fields 
+
+  1. **Window** The name of the window (should be a composition of CHR:Start-End)
+  2. **R2** The R2 of the model
+  3. **Coefficient** The coefficient of the model
+  4. **P** The P-value of the model 
+  5. **Num_SNP** Total number of SNPs included in the model
