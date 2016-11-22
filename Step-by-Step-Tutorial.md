@@ -2,6 +2,8 @@
 1. [Preparation](#preparation)
   1. [Before you start](#before-you-start)
   2. [Required Input](#required-input)
+    1. [Base file(s)](#base-file(s))
+    2. [Target file](#target-file)
   3. [Quality Control](#quality-control)
 2. 
 
