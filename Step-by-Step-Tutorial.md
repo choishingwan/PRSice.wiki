@@ -6,6 +6,7 @@
     2. [Target file](#target-file)
   3. [Quality Control](#quality-control)
     1. [Genome Build](#genome-build)
+    2. [Target QC](#target-qc)
 2. 
 
 # Preparation
