@@ -49,7 +49,8 @@ Here, we assume you are working in the directory which contain both the PRSice R
   2. **P-value** - This is required for clumping and should be provided to the **--pvalue** option
   3. **Stat** - This is required for calculating the Polygenic Score and should be provided to the **--stat** option
   4. **Effect Allele** - This is required so that we can perform flipping. The column name should be provided to the **--A1** option
-  5. *Chromosome*, *BP* - These are only required if PRSet or PRSlice is used as they provide information of the location of the SNP. They should be provided using **--chr** and **--bp** option respectively.
+  5. **Chromosome** - This is required for PRSet and PRSlice but also for chromosome coding. Without this option, we won't be able to tell what are the chromosome codings. User should provide this information using the **--chr** option.
+  6. *BP* - This is only required if PRSet or PRSlice is used as they provide information of the location of the SNP. It should be provided using the **--bp** option.
 
 2. Do you have multiple base files?
 
@@ -91,3 +92,10 @@ Rscript PRSice.R \
 ```
 
 ###Target file
+1. Do you have the PLINK binary files?
+
+  They should have a suffix of **.bed** **.bim** **.fam**
+
+2. Do you have per chromosome PLINK file or a single PLINK file?
+
+  If your PLINK files were separated into different chromosomes, then your input should replace the chromosome number with **#** in your input. So for example, if your file prefix are genotype_chr1, genotype_chr2 e.t.c., your input should be **--target genotype_chr#** (if chromosomes are coded as 1,2,3 in the base file) or **--target genotype_#** (if chromosomes are coded as chr1, chr2, chr3 in the base file).
