@@ -1,3 +1,5 @@
+#NOTE: This page is under construction!
+
 #Contents
 1. [Preparation](#preparation)
   1. [Before you start](#before-you-start)
@@ -130,4 +132,3 @@ Rscript PRSice.R \
 One very common yet fatal mistake in bioinformatic analysis is that sometimes a different genome build might be used. Take human genome as an example, you can use hg18, hg19 or the latest GRCh38. If all the files are originate from the same build, then you should have no problem. However, more often than not, the files can be from different genome build. So it is important for you to check the genome build.
 
 In PRSice, we have an internal check to ensure the information of the SNPs (e.g. location) should be consistent across different files (e.g. base file, target file and the LD reference). If you see error regarding mismatch SNPs when running PRSice, you might want to check if your files are from the same genome build. 
-
