@@ -28,7 +28,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---target_is_binary T \
+--binary_target T \
 --thread 1 \
 --full \
 --fastscore 
@@ -41,7 +41,7 @@ Rscript PRSice.R --dir . \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --pheno_file TOY_TARGET_QUANTITATIVE.pheno \
---target_is_binary F \
+--binary_target F \
 --thread 1 \
 --full \
 --fastscore 
