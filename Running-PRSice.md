@@ -25,7 +25,7 @@ For the impatient:
 Assume your PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
 ``` bash
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice
+--prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --binary_target T \
@@ -37,7 +37,7 @@ Rscript PRSice.R --dir . \
 ##Quantitative Traits
 ``` bash
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice
+--prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --pheno_file TOY_TARGET_QUANTITATIVE.pheno \
