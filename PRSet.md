@@ -20,7 +20,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---target_is_binary T \
+--binary_target T \
 --thread 1 \
 --full \
 <b>--gtf gene.gtf </b> \
@@ -36,7 +36,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---target_is_binary T \
+--binary_target T \
 --thread 1 \
 --full \
 <b>--bed A.bed,B.bed</b> \
