@@ -17,7 +17,7 @@ Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working 
 
 <pre>
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice
+--prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --binary_target T \
@@ -33,7 +33,7 @@ Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working 
 
 <pre>
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice
+--prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --binary_target T \
