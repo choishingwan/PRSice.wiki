@@ -12,7 +12,7 @@ For example, using the binary trait toy data, we can run PRSlice with a 5MB wind
 
 <pre>
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice
+--prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --binary_target T \
