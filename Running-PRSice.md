@@ -44,6 +44,7 @@ Rscript PRSice.R --dir . \
 --pheno_file TOY_TARGET_QUANTITATIVE.pheno \
 --binary_target F \
 --thread 1 \
+--beta T \
 --full \
 --fastscore 
 ```
