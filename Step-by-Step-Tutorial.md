@@ -1,6 +1,7 @@
 #NOTE: This page is under construction!
 
 #Contents
+1. [Disclaimer](#disclaimer)
 1. [Preparation](#preparation)
   1. [Before you start](#before-you-start)
   2. [Required Input](#required-input)
@@ -9,7 +10,13 @@
   3. [Quality Control](#quality-control)
     1. [Genome Build](#genome-build)
     2. [Target QC](#target-qc)
+    3. [Reference Panel](#reference-panel)
 2. 
+
+#Disclaimer
+In all honesty, this will be a long read. 
+However, by going through this whole document, you will most likely be able to run the whole analysis without problem (I hope). 
+So if you have time, do go over this step by step tutorial
 
 # Preparation
 In this chapter, we will go through a check list of what data you should provide for PRSice
@@ -132,3 +139,42 @@ Rscript PRSice.R \
 One very common yet fatal mistake in bioinformatic analysis is that sometimes a different genome build might be used. Take human genome as an example, you can use hg18, hg19 or the latest GRCh38. If all the files are originate from the same build, then you should have no problem. However, more often than not, the files can be from different genome build. So it is important for you to check the genome build.
 
 In PRSice, we have an internal check to ensure the information of the SNPs (e.g. location) should be consistent across different files (e.g. base file, target file and the LD reference). If you see error regarding mismatch SNPs when running PRSice, you might want to check if your files are from the same genome build. 
+> TL;DR Check your genome build so that the coordinates of your SNPs match
+
+###Target QC
+1. **Minor Allele Frequency**
+  
+  You might want to filter rare SNPs from your analysis. Especially for LD calculation (e.g. for the reference panel if provided) as LD calculation can be inaccurate for rare SNPs.
+
+2. **Individual Missingness**
+ 
+  Individual with high missingness might cause problem with the PRS analysis. Take an extreme example where all SNPs from an individual is missing, then the PRS for this individual will always be 0, thus reducing the power of our analysis. Internally, we filter out samples with missingness more than 0.01 
+
+3. **Genotyping Missingness**
+ 
+  If there is a high level of genotyping missingness for a particular SNP, it might not be a good candidate for the calculation of PRS. Therefore we usually filter SNPs with genotype missingness more than 0.02
+
+**Short summary**
+ 
+You can perform the QC with (providing that you have plink installed)
+```
+plink --bfile <TARGET> \
+--maf 0.05 \
+--geno 0.02 \
+--mind 0.01 \
+--make-bed \
+--hwe 1e-6 \
+--out <TARGET>.qc
+```
+
+Where **--mind** is for individual missingness, **--geno** is for genotype missingness, **--maf** is for MAF filtering and **--hwe** is for filtering of Hardy Weinberg Equilibrium (Optional?). The output will be plink binary files with prefix of <TARGET>.qc
+
+(In near future, we might implement the **--maf** and **--geno** options in PRSice.
+
+###Reference Panel
+1. **Do you have a large target data?**
+   If your target data is small (e.g. less than 500), and your target are from a population represented by the reference panel (e.g. 1000 genome), then it might be a good idea to use the reference panel as that might provide better power in the calculation of the LD.
+
+> NOTE: QC of the reference panel is the same as the target files. Please refer to the above section for information
+
+   
