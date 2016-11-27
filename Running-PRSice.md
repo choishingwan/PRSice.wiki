@@ -30,6 +30,7 @@ Rscript PRSice.R --dir . \
 --target TOY_TARGET_DATA \
 --binary_target T \
 --thread 1 \
+--beta F \
 --full \
 --fastscore 
 ```
