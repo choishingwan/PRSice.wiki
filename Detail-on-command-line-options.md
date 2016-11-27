@@ -85,7 +85,7 @@
 
 - **--fastscore**
 
- When specified, only calculate the minimum amount of threshold as required by the **--bar_level** option
+ When specified, only calculate the minimum amount of threshold as required by the **--bar_levels** option
 
 #File Headers
 - **--chr**
