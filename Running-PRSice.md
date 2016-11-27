@@ -90,6 +90,7 @@ Strand flips are automatically detected and accounted for
 ##Target Data set 
 The target data set must be supplied in PLINK binary format, with the extensions .bed .bim .fam - where bed contains compressed genotype data. Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
 
+>NOTE: -9 will NOT be considered as missing for quantitative traits
 
 ##PRSice Executable File
 You must provide the path to the PRSice executable file. 
