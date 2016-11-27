@@ -18,6 +18,9 @@ We have updated the code of PRSice. Here are a list of important changes from th
 1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
 2. `.` in parameters are changed to `_` instead. e.g. `binary.target` becomes `binary_target`
 3. We have not implemented the PCA/MDS function
+4. We do not support non-binary plink files (e.g. ped, map). *IMHO, you should always use the binary files*
+  
+  > NOTE: A simple, *plink --file PREFIX --make-bed --out PREFIX* using plink should give you the binary files
 
 #TL;DR
 For the impatient:
