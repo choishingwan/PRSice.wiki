@@ -46,7 +46,7 @@
  
  PLINK binary file prefix for the reference file used for LD calculation. If not provided, will use the target genotype for the LD calculation. Can also use multiple chromosome PLINK file. Please see **--target** for details.
 
-- **--cov_file**
+- **--covar_file**
  
  Covarite file. Formate should be: IID Cov1 Cov2
 
