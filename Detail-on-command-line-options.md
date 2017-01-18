@@ -164,6 +164,9 @@
 
  e.g. --proxy 0.8 means the index SNP will represent the region of any clumped SNPs that has a R2 >= 0.8 with it even if it is not physically within these regions
 
+- **--feature**
+
+  Features to be included from the gtf file. Default is exon, CDS, gene and protein_coding.
 #PRSlice
 - **--prslice**
 
@@ -174,10 +177,49 @@
 
  Level of barchart to be plotted. When **--fastscore** is set, PRSice will only calculate the PRS for threshold within the bar level
 
+- **--quantile**
+
+  Number of quantiles to be included on the quantile plot. 0 = Not producing the quantile plot
+
+- **--quant_extract**
+  
+  File containing sample ID to be plot on a separated quantile e.g. extra quantile containing only schizophrenia samples
+
+- **--quant_ref**
+
+  Reference quantile for quantile plot. Default is the number of quantile divided by 2.
+
+- **--scatter_r2**
+
+  y-axis of the high resolution scatter plot should be $R^2$ instead
+
+- **--bar_col_p**
+
+  Change the colour of bar to p-value threshold instead of the association with phenotype
+
+- **--bar_col_low**
+  
+  Colour of the poorest predicting threshold. Default is doggerblue
+
+- **--bar_col_high**
+
+  Colour of the most predicting threshold. Default is firebrick
+
+- **--bar_palatte**
+
+  Colour palette to be used for bar plotting when **--bar_col_p** is set. Default is YlOrRd
+
+- **--plot**
+
+  An experimental option. Indicate that only plotting is required. (Will not invoke the C++ programme)
 #Misc
 - **--thread**
 
  Number of thread use
+
+- **--perm**
+
+ Number of permutation to perform. When this parameter is provided, permutation will be performed to obtain an empirical p-value. This will significantly increase the run time of PRSice. 
 
 - **--help**
 
