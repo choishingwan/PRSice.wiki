@@ -1,3 +1,6 @@
+#27/02/2016
+* Add in sex chromosome check - Currently will filter the sex chromosome to avoid complication.
+
 #24/02/2016
 ## **Major Update**
 * Update the LD calculation method - Now use Maximum Likelihood, similar to what PLINK does
