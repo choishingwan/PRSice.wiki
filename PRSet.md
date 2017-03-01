@@ -20,7 +20,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---binary_target T \
+--binary-target T \
 --thread 1 \
 --full \
 <b>--gtf gene.gtf </b> \
@@ -36,7 +36,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---binary_target T \
+--binary-target T \
 --thread 1 \
 --full \
 <b>--bed A.bed,B.bed</b> \
@@ -72,6 +72,7 @@ A good source of gtf file will be from the Ensemble.
 You can download the gtf file for Human [here](ftp://ftp.ensembl.org/pub/release-86/gtf/homo_sapiens) (GRCh38.p7).
 
 PRSice will look for any regions with feature **exon**, **gene**, **protein_coding** or **CDS** (*case sensitive*) and any regions without these features will be ignored. 
+Or alternatively, you can specify the features using the **--feature** command.
 If you are using the gtf file from Ensembl, then most likely your gtf file will be of the correct format.
 
 > NOTE: For those who are unfamiliar, different version of the genome might differ slightly in their coordinates. Therefore it is vital to ensure all the files are originated from the same genome build
@@ -116,4 +117,4 @@ For example, when user define **--proxy 0.8**, if LD between SNP A and SNP B is 
 
 ##Printing All Results
 Currently, PRSet will only provide a summery result for each sets, except the *base* set which contains all the SNPs. 
-If you would like to obtain the PRSice results for each individual sets, then you will need to use the **--print_all** option.
+If you would like to obtain the PRSice results for each individual sets, then you will need to use the **--print-all** option.
