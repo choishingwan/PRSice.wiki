@@ -16,7 +16,7 @@
 We have updated the code of PRSice. Here are a list of important changes from the previous version:
 
 1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
-2. `.` in parameters are changed to `_` instead. e.g. `binary.target` becomes `binary_target`
+2. `.` in parameters are changed to `-` instead. e.g. `binary.target` becomes `binary-target`
 3. We have not implemented the PCA/MDS function
 4. We do not support non-binary plink files (e.g. ped, map). *IMHO, you should always use the binary files*
   
@@ -31,7 +31,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---binary_target T \
+--binary-target T \
 --thread 1 \
 --beta F \
 --full \
@@ -44,8 +44,8 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---pheno_file TOY_TARGET_QUANTITATIVE.pheno \
---binary_target F \
+--pheno-file TOY_TARGET_QUANTITATIVE.pheno \
+--binary-target F \
 --thread 1 \
 --beta T \
 --full \
@@ -107,13 +107,13 @@ P-value thresholds used in the corresponding bar plot.
 * Quantile plots may also be optionally drawn to illustrate the effect of increasing score on predicted risk of phenotype. These will be named [Name]\_QUANTILES\_PLOT.png; To output the quantile plot, please use the `--quantile [number of quantile]` option.
 
 ## PRS model-fit
-A file containing the PRS model fit across thresholds is named [Name].[Base Name].Base.prsice; this is stored as 
+A file containing the PRS model fit across thresholds is named [Name].[Base Name].prsice; this is stored as 
 Threshold, R2, P-value, Coefficient, Number of SNPs at this threshold
 
 ##Scores for each individual
 A file containing PRS for each individual at the best-fit PRS named 
 
-[Name].[Base Name].Base.best;
+[Name].[Base Name].best;
 
 [Name].[Base Name].all.score (if `--all` is used);
 
