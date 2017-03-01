@@ -14,7 +14,7 @@
 2. 
 
 #Disclaimer
-In all honesty, this will be a long read. 
+This will be a very very long document. 
 However, by going through this whole document, you will most likely be able to run the whole analysis without problem (I hope). 
 So if you have time, do go over this step by step tutorial
 
@@ -113,7 +113,7 @@ Rscript PRSice.R \
 
 3. **Do you want to use a separate phenotype file instead of the fam file of the target?**
 
-  You can specify a separate phenotype file instead. This can be achieved by using the **--pheno_file** command. 
+  You can specify a separate phenotype file instead. This can be achieved by using the **--pheno-file** command. 
   The phenotype file must contain at least two fields:
 
   1. **Individual ID** This allow us to match the phenotype file to the target file 
@@ -121,14 +121,14 @@ Rscript PRSice.R \
 
 4. **Do you have multiple phenotypes to test for the target file?**
 
-  If you have multiple target phenotypes to test, then you **MUST** provide the phenotype file, which should contain all the phenotype that you would like to test. In addition, you might also provide a vector indicating which column from the phenotype file that should be included using the **--pheno_col** option. 
-  If **--pheno_col** isn't provided, we will include all phenotype from the phenotype file. 
+  If you have multiple target phenotypes to test, then you **MUST** provide the phenotype file, which should contain all the phenotype that you would like to test. In addition, you might also provide a vector indicating which column from the phenotype file that should be included using the **--pheno-col** option. 
+  If **--pheno-col** isn't provided, we will include all phenotype from the phenotype file. 
 
-  >NOTE: When multiple phenotypes are provided, the phenotype name will be appended to the PRSice output prefix. So for example, the base prsice file will become [Name].[Base Name].[Phenotype Name].Base.prsice
+  >NOTE: When multiple phenotypes are provided, the phenotype name will be appended to the PRSice output prefix. So for example, the base prsice file will become [Name].[Base Name].[Phenotype Name].prsice
 
 5. **Do you have binary or quantitative phenotype(s)?**
 
-  You will need to use the **--binary_target** option to tell PRSice whether binary or quantitative input is provided. So for example, if the first phenotype is binary and the second one is quantitative, you should set **--binary_target T,F**
+  You will need to use the **--binary-target** option to tell PRSice whether binary or quantitative input is provided. So for example, if the first phenotype is binary and the second one is quantitative, you should set **--binary-target T,F**
 
 6. **How many target samples do you have?**
 
