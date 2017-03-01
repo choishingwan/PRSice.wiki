@@ -2,6 +2,8 @@
 1. [Introduction](#introduction)
 2. [Tutorial](#tutorial)
 
+*WARNING: No one has test run this feature yet* 
+
 #Introduction
 Another new feature of PRSice is PRSlice, which perform partitioning of the genome when performing the PRS analysis
 
@@ -15,7 +17,7 @@ Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---binary_target T \
+--binary-target T \
 --thread 1 \
 --full \
 <b>--prslice 5000</b> \
