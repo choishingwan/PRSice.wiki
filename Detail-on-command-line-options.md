@@ -7,6 +7,7 @@
 6. [PRSet](#prset)
 7. [PRSlice](#prslice)
 8. [Plotting](#plotting)
+9. [Misc](#misc)
 
 #Essential Arguments
 - **--prsice**
@@ -18,13 +19,13 @@
  Location and full name of the GWAS results for the base data set. Multiple base files can be provided using comma separation: e.g. `--base baseA.assoc,baseB.assoc` (*Note: no space is allowed*)
 - **--target** 
 
- Location of the PLINK data used for the target data set. This must be supplied without the file’s extension (i.e. bed bim fam). For multiple target phenotypes, user should use the **--pheno_file** option together with the **--pheno_col** option. For multiple chromosome input, one should substitute the chromosome number with **#**. 
+ Location of the PLINK data used for the target data set. This must be supplied without the file’s extension (i.e. bed bim fam). For multiple target phenotypes, user should use the **--pheno-file** option together with the **--pheno-col** option. For multiple chromosome input, one should substitute the chromosome number with **#**. 
 
  For example, if you files are genotype_chr1_test, genotype_chr2_test, genotype_chr3_test e.t.c, then you can use `--target genotype_chr#_test` 
 
  Please note that the substitute is based on your base file. So if your chromosomes with are coded as *chr1* *chr2* e.t.c. in your base file, then in you should code use `--target genotype_#_test`
 
-- **--binary_target**
+- **--binary-target**
 
  Indicate whether the target sample has binary phenotype. For each phenotype, user need to provide either T or F, where T means the phenotype is binary, separated by comma (*Note: no space is allowed*)
 
@@ -34,23 +35,27 @@
 
 
 #Optional arguments
-- **--pheno_file**
+- **--pheno-file**
 
- Phenotype file containing the target phenotype(s). If provided, phenotypes in the target fam file is ignored. First column must be the individual id (IID) of the samples. Must contain a header if **--pheno_col** is specified
+ Phenotype file containing the target phenotype(s). If provided, phenotypes in the target fam file is ignored. First column must be the individual id (IID) of the samples. Must contain a header if **--pheno-col** is specified
 
-- **--pheno_col**
+- **--pheno-col**
 
  Headers of phenotypes from phenotype file
+
+- **--ignore-fid**
+  
+  Indicate the phenotype file and the covariate file both *does not* contain the FID field  
 
 - **--ld**
  
  PLINK binary file prefix for the reference file used for LD calculation. If not provided, will use the target genotype for the LD calculation. Can also use multiple chromosome PLINK file. Please see **--target** for details.
 
-- **--covar_file**
+- **--cov-file**
  
  Covarite file. Formate should be: IID Cov1 Cov2
 
-- **--covar_header**
+- **--cov-header**
 
  Headers of the covariate file. If not provided, will use all variable in the covariate file as the covariate.
          
@@ -62,7 +67,7 @@
  
  Output PRS for ALL threshold. Can only be used together with **--fastscore** to avoid huge output files.
 
-- **--no_regress**
+- **--no-regress**
 
  Do not perform the regression analysis and simply output all PRS. Can only be used together with **--fastscore** to avoid huge output files. If you must, you can modify **--bar_levels** to obtain the fine scale PRS outputs
 
@@ -125,15 +130,15 @@
  If specified, indicate all the above options are providing the INDEX of the corresponding column. (Start counting from 0). Useful when your base file each have a different header but the column index remains the same
 
 #Clumping
-- **--clump_p**
+- **--clump-p**
  
  The p-value threshold use for clumping. *Default: 1.000000*
 
-- **--clump_r2**
+- **--clump-r2**
 
  The R2 threshold for clumping. Please note that as we did not implement the maximum likelihood R2 calculation, the clumping result can differ slightly from PLINK. *Default: 0.100000*
          
-- **--clump_kb**      
+- **--clump-kb**      
 
  The distance for clumping in kb. *Default: 250*
 
@@ -150,11 +155,11 @@
  
  MSIGDB file containing the pathway information require the gtf file. You can download this type of file [here](http://software.broadinstitute.org/gsea/msigdb/)
 
-- **--gen_bed**
+- **--gen-bed**
 
  Generate a bed file of gene regions from the gtf file.
 
-- **--print_all**
+- **--print-all**
 
  If specified, PRSice will print the detail report for all sets
 
@@ -173,7 +178,7 @@
  Perform PRSlice where the whole genome is first cut into bin size specified by this option. PRSice will be performed on each bin. Bins are then sorted according to the their R2. PRSice is then performed again to find the best bin combination. This cannot be performed together with PRSet
 
 #Plotting
-- **--bar_levels**
+- **--bar-levels**
 
  Level of barchart to be plotted. When **--fastscore** is set, PRSice will only calculate the PRS for threshold within the bar level
 
@@ -181,38 +186,43 @@
 
   Number of quantiles to be included on the quantile plot. 0 = Not producing the quantile plot
 
-- **--quant_extract**
+- **--quant-extract**
   
   File containing sample ID to be plot on a separated quantile e.g. extra quantile containing only schizophrenia samples
 
-- **--quant_ref**
+- **--quant-ref**
 
   Reference quantile for quantile plot. Default is the number of quantile divided by 2.
 
-- **--scatter_r2**
+- **--scatter-r2**
 
   y-axis of the high resolution scatter plot should be $R^2$ instead
 
-- **--bar_col_p**
+- **--bar-col-p**
 
   Change the colour of bar to p-value threshold instead of the association with phenotype
 
-- **--bar_col_low**
+- **--bar-col-low**
   
   Colour of the poorest predicting threshold. Default is doggerblue
 
-- **--bar_col_high**
+- **--bar-col-high**
 
   Colour of the most predicting threshold. Default is firebrick
 
-- **--bar_palatte**
+- **--bar-palatte**
 
   Colour palette to be used for bar plotting when **--bar_col_p** is set. Default is YlOrRd
 
 - **--plot**
 
   An experimental option. Indicate that only plotting is required. (Will not invoke the C++ programme)
+
 #Misc
+- **--print-snp**
+
+  Print all the SNPs that are included in the best threshold into the [Name].[Base Name].snp file
+
 - **--thread**
 
  Number of thread use
