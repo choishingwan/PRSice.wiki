@@ -1,4 +1,4 @@
-#Contents
+# Contents
 1. [Differences from previous version of PRSice](#comparing-with-previous-version)
 2. [Too long; Don't Read](#tl;dr)
   1. [Binary Traits](#binary-traits)
@@ -12,7 +12,7 @@
   2. [PRS model-fit](#prs-model-fit)
   3. [Scores for each Individual](#scores-for-each-individual)
 
-#Differences from previous version
+# Differences from previous version
 We have updated the code of PRSice. Here are a list of important changes from the previous version:
 
 1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
@@ -22,9 +22,9 @@ We have updated the code of PRSice. Here are a list of important changes from th
   
   > NOTE: A simple, *plink --file PREFIX --make-bed --out PREFIX* using plink should give you the binary files
 
-#TL;DR
+# TL;DR
 For the impatient:
-##Binary Traits
+## Binary Traits
 Assume your PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
 ``` bash
 Rscript PRSice.R --dir . \
@@ -38,7 +38,7 @@ Rscript PRSice.R --dir . \
 --fastscore 
 ```
 
-##Quantitative Traits
+## Quantitative Traits
 ``` bash
 Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
@@ -52,8 +52,8 @@ Rscript PRSice.R --dir . \
 --fastscore 
 ```
 
-#Input Data
-##Base Data set
+# Input Data
+## Base Data set
 Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype. 
 If you are using output from PLINK, then please make sure there is a column for the effect allele (A1) and specify it with `--A1` option. 
 On the other hand, if you are using another form of output, then you can provide the column headers using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options (or else change the headers in the file directly).
@@ -90,17 +90,17 @@ or
 
 Strand flips are automatically detected and accounted for
 
-##Target Data set 
+## Target Data set 
 The target data set must be supplied in PLINK binary format, with the extensions .bed .bim .fam - where bed contains compressed genotype data. Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
 
 >NOTE: -9 will NOT be considered as missing for quantitative traits
 
-##PRSice Executable File
+## PRSice Executable File
 You must provide the path to the PRSice executable file. 
 
 
-#Outputs
-##Figures
+# Outputs
+## Figures
 * A bar plot [Name]\_BARPLOT\_[date].png , where [date] is today’s date and [Name] is the output name specified using `--output`, is generated, displaying the model fit of the PRS at different broad P-value threshold. 
 * A high-resolution plot named [Name]\_HIGH-RES_PLOT\_[date].png , where [date] is today’s date, displaying the model fit of PRS calculated at a large number Pvalue thresholds. A green line connects points showing the model fit at the broad
 P-value thresholds used in the corresponding bar plot.
@@ -110,7 +110,7 @@ P-value thresholds used in the corresponding bar plot.
 A file containing the PRS model fit across thresholds is named [Name].[Base Name].prsice; this is stored as 
 Threshold, R2, P-value, Coefficient, Number of SNPs at this threshold
 
-##Scores for each individual
+## Scores for each individual
 A file containing PRS for each individual at the best-fit PRS named 
 
 [Name].[Base Name].best;
