@@ -1,4 +1,4 @@
-#Contents
+# Contents
 1. [Essential Arguments](#essential-arguments)
 2. [Optional arguments](#optional-arguments)
 3. [Scoring options](#scoring-options)
@@ -9,7 +9,7 @@
 8. [Plotting](#plotting)
 9. [Misc](#misc)
 
-#Essential Arguments
+# Essential Arguments
 - **--prsice**
 
  Path to the PRSice c++ executable. This is required to perform PRSice
@@ -34,7 +34,7 @@
  Indicate whether the test statistic is beta instead of OR. T means the test statistic is beta whereas F means it is OR. For multiple base files, each base files must have a corresponding T/F for `--beta`, separated by comma (*Note: no space is allowed*)
 
 
-#Optional arguments
+# Optional arguments
 - **--pheno-file**
 
  Phenotype file containing the target phenotype(s). If provided, phenotypes in the target fam file is ignored. First column must be the individual id (IID) of the samples. Must contain a header if **--pheno-col** is specified
@@ -75,7 +75,7 @@
 
  Prefix of all output. *Default: PRSice*
 
-#Scoring options
+# Scoring options
 - **--lower**
 
  The starting p-value threshold. *Default: 0.000100*
@@ -92,7 +92,7 @@
 
  When specified, only calculate the minimum amount of threshold as required by the **--bar_levels** option
 
-#File Headers
+# File Headers
 - **--chr**
 
  Column header of Chromosome **<Required>**
@@ -129,7 +129,7 @@
 
  If specified, indicate all the above options are providing the INDEX of the corresponding column. (Start counting from 0). Useful when your base file each have a different header but the column index remains the same
 
-#Clumping
+# Clumping
 - **--clump-p**
  
  The p-value threshold use for clumping. *Default: 1.000000*
@@ -142,7 +142,7 @@
 
  The distance for clumping in kb. *Default: 250*
 
-#PRSet
+# PRSet
 - **--bed**
 
  Bed file containing the selected regions. Name of bed file will be used as the region identifier.
@@ -172,12 +172,12 @@
 - **--feature**
 
   Features to be included from the gtf file. Default is exon, CDS, gene and protein_coding.
-#PRSlice
+# PRSlice
 - **--prslice**
 
  Perform PRSlice where the whole genome is first cut into bin size specified by this option. PRSice will be performed on each bin. Bins are then sorted according to the their R2. PRSice is then performed again to find the best bin combination. This cannot be performed together with PRSet
 
-#Plotting
+# Plotting
 - **--bar-levels**
 
  Level of barchart to be plotted. When **--fastscore** is set, PRSice will only calculate the PRS for threshold within the bar level
@@ -218,7 +218,7 @@
 
   An experimental option. Indicate that only plotting is required. (Will not invoke the C++ programme)
 
-#Misc
+# Misc
 - **--print-snp**
 
   Print all the SNPs that are included in the best threshold into the [Name].[Base Name].snp file
