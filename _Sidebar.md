@@ -1,9 +1,9 @@
-#Background
+# Background
 1. [[Home | Home]]
 2. [[Getting Started|Getting Started]]
 3. [[Change Log | Change Log]]
 
-#Instructions
+# Instructions
 1. [[Running PRSice | Running PRSice]]
 2. [[PRSet: Pathway/Set analyses | PRSet]]
 3. [[PRSlice: sliced-genome analysis | PRSlice]]
