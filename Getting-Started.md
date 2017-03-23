@@ -1,4 +1,4 @@
-#Contents
+# Contents
 1. [Prerequisites](#prerequisites)
 2. [Getting Binaries](#getting-binaries)
 3. [Building](#building)
