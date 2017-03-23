@@ -1,6 +1,6 @@
-#NOTE: This page is under construction!
+# NOTE: This page is under construction!
 
-#Contents
+# Contents
 1. [Disclaimer](#disclaimer)
 1. [Preparation](#preparation)
   1. [Before you start](#before-you-start)
@@ -13,7 +13,7 @@
     3. [Reference Panel](#reference-panel)
 2. 
 
-#Disclaimer
+# Disclaimer
 This will be a very very long document. 
 However, by going through this whole document, you will most likely be able to run the whole analysis without problem (I hope). 
 So if you have time, do go over this step by step tutorial
@@ -43,7 +43,7 @@ Before you start, we need to make sure you have all the required files for PRSic
    You can find out by typing `R --version`. If you get the R messages, then you are good to go.
    > NOTE: If you don't want any plots, then you can directly use the PRSice executable instead of the Rscript as the Rscript is only for plotting.
 
-##Required Input
+## Required Input
 Now you have make R and PRSice setup, you will need to check your input
 
 First, we will start off with the command and as we go through the check list, we will append each additional option to the command
@@ -102,7 +102,7 @@ Rscript PRSice.R \
 --index
 ```
 
-###Target file
+### Target file
 1. **Do you have the PLINK binary files?**
 
   They should have a suffix of **.bed** **.bim** **.fam**
@@ -134,14 +134,14 @@ Rscript PRSice.R \
 
   By default, PRSice calculate the LD from the target data when performing clumping. However, if you have a small target sample size (e.g. < 500), then it might be a good idea for you to provide a reference panel for the calculation of LD instead. You can specify the LD reference using **--ld**. 
 
-##Quality Control
-###Genome Build
+## Quality Control
+### Genome Build
 One very common yet fatal mistake in bioinformatic analysis is that sometimes a different genome build might be used. Take human genome as an example, you can use hg18, hg19 or the latest GRCh38. If all the files are originate from the same build, then you should have no problem. However, more often than not, the files can be from different genome build. So it is important for you to check the genome build.
 
 In PRSice, we have an internal check to ensure the information of the SNPs (e.g. location) should be consistent across different files (e.g. base file, target file and the LD reference). If you see error regarding mismatch SNPs when running PRSice, you might want to check if your files are from the same genome build. 
 > TL;DR Check your genome build so that the coordinates of your SNPs match
 
-###Target QC
+### Target QC
 1. **Minor Allele Frequency**
   
   You might want to filter rare SNPs from your analysis. Especially for LD calculation (e.g. for the reference panel if provided) as LD calculation can be inaccurate for rare SNPs.
@@ -171,7 +171,7 @@ Where **--mind** is for individual missingness, **--geno** is for genotype missi
 
 (In near future, we might implement the **--maf** and **--geno** options in PRSice.
 
-###Reference Panel
+### Reference Panel
 1. **Do you have a large target data?**
    If your target data is small (e.g. less than 500), and your target are from a population represented by the reference panel (e.g. 1000 genome), then it might be a good idea to use the reference panel as that might provide better power in the calculation of the LD.
 
