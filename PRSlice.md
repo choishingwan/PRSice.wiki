@@ -1,13 +1,13 @@
-#Contents
+# Contents
 1. [Introduction](#introduction)
 2. [Tutorial](#tutorial)
 
 *WARNING: No one has test run this feature yet* 
 
-#Introduction
+# Introduction
 Another new feature of PRSice is PRSlice, which perform partitioning of the genome when performing the PRS analysis
 
-#Tutorial
+# Tutorial
 Running PRSlice is very simple. All you need to do is to provide an additional parameter **--prslice**.
 
 For example, using the binary trait toy data, we can run PRSlice with a 5MB window size using the following command
