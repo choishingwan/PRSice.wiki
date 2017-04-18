@@ -10,5 +10,5 @@
 4. [[Step by Step Tutorial | Step by Step Tutorial]]
 5. [[Command line options |Detail on command line options]]
 
-# Misc
-1. [[Development Decisions | Development decisions]]
+# Dosage Data
+1. [[Dosage Data | Dosage Data]]
