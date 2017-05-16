@@ -15,12 +15,15 @@
 # Differences from previous version
 We have updated the code of PRSice. Here are a list of important changes from the previous version:
 
-1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
+1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base-file` instead.
 2. `.` in parameters are changed to `-` instead. e.g. `binary.target` becomes `binary-target`
 3. We have not implemented the PCA/MDS function
 4. We do not support non-binary plink files (e.g. ped, map). *IMHO, you should always use the binary files*
   
   > NOTE: A simple, *plink --file PREFIX --make-bed --out PREFIX* using plink should give you the binary files
+5. We now support the bgen format
+6. There are some new features including *--print-snp*, *--perm* and *--ignore-fid*
+7. Allow for *--keep* or *--remove* of samples directly (note, this doesn't work for LD reference file at the moment)
 
 # TL;DR
 For the impatient:
