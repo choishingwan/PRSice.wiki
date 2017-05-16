@@ -4,6 +4,8 @@
 
 *WARNING: No one has test run this feature yet* 
 
+**Currently this is awaiting for re-implementation so this will not work**
+
 # Introduction
 Another new feature of PRSice is PRSlice, which perform partitioning of the genome when performing the PRS analysis
 
