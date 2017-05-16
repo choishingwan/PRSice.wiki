@@ -101,10 +101,6 @@ The file should contain six fields:
 5. P - The p-value of the model
 6. Num_SNP - Number of SNPs included in the model
 
-However, if user used the **--print--all** option, the full set of PRSice output will be provided for each individual set 
-
->WARNING: When large amount of sets are included, this will generate a huge amount of files
-
 # Options
 ## Proxy PRSet
 >WARNING: This function is completely untested
@@ -114,7 +110,3 @@ The default option of PRSet is to only include SNPs that are physically within t
 However, it is also likely for SNPs out side the region to influence functions of the set. 
 Therefore we provide the **--proxy** option. Essentially, this provide a soft cutoff as to whether a SNP belongs to the region.
 For example, when user define **--proxy 0.8**, if LD between SNP A and SNP B is more than 0.8, then SNP A will be considered to be within the same regions as SNP B and vice versa.
-
-## Printing All Results
-Currently, PRSet will only provide a summery result for each sets, except the *base* set which contains all the SNPs. 
-If you would like to obtain the PRSice results for each individual sets, then you will need to use the **--print-all** option.
