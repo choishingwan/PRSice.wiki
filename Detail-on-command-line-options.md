@@ -4,10 +4,11 @@
 3. [Scoring options](#scoring-options)
 4. [File Headers](#file-Headers)
 5. [Clumping](#clumping)
-6. [PRSet](#prset)
-7. [PRSlice](#prslice)
-8. [Plotting](#plotting)
-9. [Misc](#misc)
+6. [Dosage](#dosage)
+7. [PRSet](#prset)
+8. [PRSlice](#prslice)
+9. [Plotting](#plotting)
+10. [Misc](#misc)
 
 # Essential Arguments
 - **--prsice**
@@ -24,6 +25,8 @@
 
   For example, if you files are genotype_chr1_test, genotype_chr2_test, genotype_chr3_test e.t.c, then you can use `--target genotype_chr#_test` 
 
+- **--type**
+    Type of file. Currently support bim (binary plink format) and bgen (binary gen format)
 
 - **--binary-target**
 
@@ -143,6 +146,11 @@
 - **--clump-kb**      
 
   The distance for clumping in kb. *Default: 250*
+
+# Dosage
+- **--info**
+    
+    Info score filtering threshold. Default is 0.8
 
 # PRSet
 - **--bed**
