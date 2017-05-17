@@ -148,9 +148,12 @@
   The distance for clumping in kb. *Default: 250*
 
 # Dosage
-- **--info**
+- **--hard-thres**
     
-    Info score filtering threshold. Default is 0.8
+    Hard threshold for dosage data. Any call less than this will be treated as missing. Note that if dosage data, is used as a LD reference, it will always be hard coded to calculate the LD. Default: 0.9
+
+- **--hard**
+    Use hard coding instead of dosage for PRS construction. Default is to use dosage instead of hard coding\n
 
 # PRSet
 - **--bed**
@@ -224,12 +227,18 @@
   An experimental option. Indicate that only plotting is required. (Will not invoke the C++ programme)
 
 # Misc
+
 - **--keep**
 
   Samples retain for PRSice analysis, mutually exclusive from **--remove**. 
 
 - **--remove**
+
   Samples exclude from PRSice analysis, mutually exclusive from **--keep**. Note: Will still generate the PRS for the excluded sample. Only that it will not be included in the regression
+
+- **--prevalence**
+
+  For binary traits, the result R<sup>2</sup> will be affected by ascertainment bias. By providing the prevalence of the trait, we can employ the [Lee's adjustment](http://onlinelibrary.wiley.com/doi/10.1002/gepi.21614/abstract) to adjust for the ascertainment bias. Please note that,you **must** provide the prevalence information for **all** binary traits if you would like to enable the adjustment.
 
 - **--print-snp**
 
