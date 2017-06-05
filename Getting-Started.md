@@ -29,6 +29,7 @@ If you have **cmake** version 3.1 or higher:
 ```bash
 git clone https://github.com/choishingwan/PRSice.git
 cd PRSice
+git checkout beta_testing
 mkdir build
 cd build
 cmake ../
@@ -36,9 +37,10 @@ make
 ```
 And the binary will be located under *PRSice/bin/*
 
-If you don't have **cmake**, you can run
+If you don't have **cmake**, you can run (with some amendment to the Makefile)
 ```bash
 git clone https://github.com/choishingwan/PRSice.git
+git checkout beta_testing
 cd PRSice
 make
 ```
