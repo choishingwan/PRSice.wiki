@@ -5,10 +5,10 @@
 4. [File Headers](#file-Headers)
 5. [Clumping](#clumping)
 6. [Dosage](#dosage)
-7. [PRSet](#prset)
-8. [PRSlice](#prslice)
-9. [Plotting](#plotting)
-10. [Misc](#misc)
+<!---7. [PRSet](#prset)--->
+<!---8. [PRSlice](#prslice)--->
+8. [Plotting](#plotting)
+9. [Misc](#misc)
 
 # Essential Arguments
 - **--prsice**
