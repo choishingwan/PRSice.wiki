@@ -1,6 +1,6 @@
 # Contents
 1. [Differences from previous version of PRSice](#comparing-with-previous-version)
-2. [Too long; Don't Read](#tl;dr)
+2. [Too long; Don't Read](#tldr)
   1. [Binary Traits](#binary-traits)
   2. [Quantitative Traits](#quantitative-traits)
 3. [Input Data](#input-data)
