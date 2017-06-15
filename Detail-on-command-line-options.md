@@ -5,10 +5,10 @@
 4. [File Headers](#file-Headers)
 5. [Clumping](#clumping)
 6. [Dosage](#dosage)
-<!---7. [PRSet](#prset)--->
-<!---8. [PRSlice](#prslice)--->
 8. [Plotting](#plotting)
 9. [Misc](#misc)
+<!---7. [PRSet](#prset)--->
+<!---8. [PRSlice](#prslice)--->
 
 # Essential Arguments
 - **--prsice**
@@ -154,36 +154,6 @@
 
 - **--hard**
     Use hard coding instead of dosage for PRS construction. Default is to use dosage instead of hard coding\n
-
-# PRSet
-- **--bed**
-
-  Bed file containing the selected regions. Name of bed file will be used as the region identifier.
-
-- **--gtf**
-
-  GTF file containing gene boundaries. Required when **--msigdb** is set.
-
-- **--msigdb**
- 
-  MSIGDB file containing the pathway information require the gtf file. You can download this type of file [here](http://software.broadinstitute.org/gsea/msigdb/)
-
-- **--proxy**
-
-  Proxy threshold for index SNP to be considered as part of the region represented by the clumped SNPs. 
-
-  e.g. --proxy 0.8 means the index SNP will represent the region of any clumped SNPs that has a R2 >= 0.8 with it even if it is not physically within these regions
-
-- **--feature**
-
-  Features to be included from the gtf file. Default is exon, CDS, gene and protein_coding.
-
-# PRSlice
-- **--prslice**
-
-  Perform PRSlice where the whole genome is first cut into bin size specified by this option. PRSice will be performed on each bin. Bins are then sorted according to the their R2. PRSice is then performed again to find the best bin combination. This cannot be performed together with PRSet
-
-  **WARNING: This is currently awaiting re-implementation, so this function will not work**
 
 # Plotting
 - **--bar-levels**
