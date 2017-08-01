@@ -17,10 +17,10 @@ For plotting, you will require
 3. data.table
 4. optparse
 
-*NOTE: If you provide the --dir <directory> option, the Rscript will try to install the required packages in <director> automatically providing that you've got the internet access*
+*NOTE: If you provide the --dir <directory> option, the Rscript will try to install the required packages in <director> automatically, providing that you've got the internet access*
 
 ## Getting Binaries
-For people using Linux, the easiest way to use PRSice will be to download the binary file from [here](https://github.com/choishingwan/PRSice/releases/tag/v2.0.4-beta)
+For people using Linux, the easiest way to use PRSice will be to download the binary file from [here](https://github.com/choishingwan/PRSice/releases/)
 
 ## Building
 You only need to build the c++ binary file
