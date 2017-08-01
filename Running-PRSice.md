@@ -15,15 +15,21 @@
 # Differences from previous version
 We have updated the code of PRSice. Here are a list of important changes from the previous version:
 
-1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base-file` instead.
+1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
 2. `.` in parameters are changed to `-` instead. e.g. `binary.target` becomes `binary-target`
-3. We have not implemented the PCA/MDS function
-4. We do not support non-binary plink files (e.g. ped, map). *IMHO, you should always use the binary files*
+3. Parameters that take only a single **T** or **F** is now treated as a flag. For example, *fastscore T* is now replaced by *--fastscore*, where the use of *--fastscore* will set fastscore to T. Some other examples includes *--beta* and *--all*. 
+4. We have not implemented the PCA/MDS function
+5. We do not support non-binary plink files (e.g. ped, map). *IMHO, you should always use the binary files*
   
   > NOTE: A simple, *plink --file PREFIX --make-bed --out PREFIX* using plink should give you the binary files
-5. We now support the bgen format
-6. There are some new features including *--print-snp*, *--perm* and *--ignore-fid*
-7. Allow for *--keep* or *--remove* of samples directly (note, this doesn't work for LD reference file at the moment)
+6. We now support the bgen format. You just need to add the *--type bgen* as one of your parameter
+7. There are some new features including *--print-snp*, *--perm*, *--prevalence*, and *--ignore-fid*
+8. We now follow the default of PLINK. All file should contain both `FID` and `IID` information. You can return to the behaviour of old PRSice using the *--ignore-fid* option.
+9. Allow for *--keep* or *--remove* of samples directly. You can also select samples on the LD reference file by using *--keep-ld* or *--remove-ld*
+10. Also allow for *--exclude* or *--extract* to select SNPs directly
+11. Some parameter's name was changed. i.e. *covary*, *user.covariate.file*, *covariates* are now replaced by *--cov-file* *--cov-header*. *pheno.header* is replaced by *--pheno-col*
+12. We automatically filter out sex chromosomes
+
 
 # TL;DR
 For the impatient:
