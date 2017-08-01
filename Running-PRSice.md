@@ -29,7 +29,7 @@ We have updated the code of PRSice. Here are a list of important changes from th
 10. Also allow for *--exclude* or *--extract* to select SNPs directly
 11. Some parameter's name was changed. i.e. *covary*, *user.covariate.file*, *covariates* are now replaced by *--cov-file* *--cov-header*. *pheno.header* is replaced by *--pheno-col*
 12. We automatically filter out sex chromosomes
-
+13. We no longer support multiple base input. You can use simple bash script to achieve the same results and that reduces the code complexity of PRSice.
 
 # TL;DR
 For the impatient:
@@ -129,4 +129,4 @@ A file containing PRS for each individual at the best-fit PRS named
 Please note, if ``--all` options is used, the PRS for each individual at all threshold will be given. 
 In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
 
-*Note: PRSice also supports multiple base data sets and multiple phenotypes for target data. For more details on the options used to implement this, see [[here|Detail on command line options]].*
+*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here|Detail on command line options]].*
