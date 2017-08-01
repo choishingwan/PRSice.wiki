@@ -116,17 +116,17 @@ P-value thresholds used in the corresponding bar plot.
 * Quantile plots may also be optionally drawn to illustrate the effect of increasing score on predicted risk of phenotype. These will be named [Name]\_QUANTILES\_PLOT.png; To output the quantile plot, please use the `--quantile [number of quantile]` option.
 
 ## PRS model-fit
-A file containing the PRS model fit across thresholds is named [Name].[Base Name].prsice; this is stored as 
+A file containing the PRS model fit across thresholds is named [Name].prsice; this is stored as 
 Threshold, R2, P-value, Coefficient, Number of SNPs at this threshold
 
 ## Scores for each individual
 A file containing PRS for each individual at the best-fit PRS named 
 
-[Name].[Base Name].best;
+[Name].best;
 
-[Name].[Base Name].all.score (if `--all` is used);
+[Name].all.score (if `--all` is used);
 
-Please note, if ``--all` options is used, the PRS for each individual at all threshold will be given. 
+Please note, if `--all options is used, the PRS for each individual at all threshold will be given. 
 In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
 
 *Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here|Detail on command line options]].*
