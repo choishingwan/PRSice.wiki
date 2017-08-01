@@ -10,7 +10,7 @@ Currently, we support the following formats
 ## BGEN Format
 We currently don't support BGEN v1.3 as we don't want to include the zstd library. 
 When performing PRSice with BGEN format, we require the phenotype file, which can be of the BGEN sample format or just a normal text file. 
-For text file, we will check if there is any header. If there is a phenotype column provided, we assume the phenotype file contains a header whereas when pheontype column isn't provided, we will check if the first line contain "FID" or "IID" in the front. If "FID" or "IID" was located, we will assume there is a header.
+For text file, we will check if there is any header. If there is a phenotype column provided, we assume the phenotype file contains a header whereas when pheontype column isn't provided, we will check if the first line contain `FID` or `IID` in the front. If `FID` or `IID` was located, we will assume there is a header.
 
 ## For Developers
 There are a large amount of dosage format available, which is impossible for us to support every single one of them. 
