@@ -38,6 +38,7 @@
 
 
 # Optional arguments
+
 - **--pheno-file**
 
   Phenotype file containing the target phenotype(s). If provided, phenotypes in the target fam file is ignored. First column must be the family id (FID), follow by individual id (IID) of the samples. Must contain a header if **--pheno-col** is specified. You can skip the family ID by using the *--ignore-fid* flag
@@ -54,7 +55,21 @@
  
   PLINK binary file prefix for the reference file used for LD calculation. If not provided, will use the target genotype for the LD calculation. Can also use multiple chromosome PLINK file. Please see **--target** for details. 
 
-  **Important: The *--keep* and *--remove* feature does not work well for this**
+- **--keep**
+
+  Samples retain for PRSice analysis, mutually exclusive from **--remove**. 
+
+- **--remove**
+
+  Samples exclude from PRSice analysis, mutually exclusive from **--keep**. 
+
+- **--keep-ld**
+
+  Samples retain for LD calculation, mutually exclusive from **--remove--ld**. 
+
+- **--remove-ld**
+
+  Samples exclude from LD calculation, mutually exclusive from **--keep-ld**.
 
 - **--cov-file**
  
@@ -62,7 +77,7 @@
 
 - **--cov-header**
 
-  Headers of the covariate file. If not provided, will use all variable in the covariate file as the covariate.
+  Headers of the covariate file. If not provided, will use all variable in the covariate file as the covariate.  For repetitive covariates such as PC1, PC2, PC3..., PC15, you can use @PC[1-15] to generate all the PC in one go.
          
 - **--full**
 
@@ -74,7 +89,7 @@
 
 - **--no-regress**
 
-  Do not perform the regression analysis and simply output all PRS. Can only be used together with **--fastscore** to avoid huge output files. If you must, you can modify **--bar_levels** to obtain the fine scale PRS outputs
+  Do not perform the regression analysis and simply output all PRS. Can only be used together with **--fastscore** to avoid huge output files. If you must, you can modify **--bar-levels** to obtain the fine scale PRS outputs
 
 - **--out**
 
@@ -95,12 +110,12 @@
 
 - **--fastscore**
 
-  When specified, only calculate the minimum amount of threshold as required by the **--bar_levels** option
+  When specified, only calculate the minimum amount of threshold as required by the **--bar-levels** option
 
 # File Headers
 - **--chr**
 
-  Column header of Chromosome **<Required>**
+  Column header of Chromosome
 
 - **--A1**  
 
@@ -132,7 +147,7 @@
 
 - **--index**
 
-  If specified, indicate all the above options are providing the INDEX of the corresponding column. (Start counting from 0). Useful when your base file each have a different header but the column index remains the same
+  If specified, indicate all the above options are providing the INDEX of the corresponding column. (Start counting from 0)
 
 # Clumping
 - **--clump-p**
@@ -198,21 +213,21 @@
 
 # Misc
 
-- **--keep**
-
-  Samples retain for PRSice analysis, mutually exclusive from **--remove**. 
-
-- **--remove**
-
-  Samples exclude from PRSice analysis, mutually exclusive from **--keep**. Note: Will still generate the PRS for the excluded sample. Only that it will not be included in the regression
-
 - **--prevalence**
 
   For binary traits, the result R<sup>2</sup> will be affected by ascertainment bias. By providing the prevalence of the trait, we can employ the [Lee's adjustment](http://onlinelibrary.wiley.com/doi/10.1002/gepi.21614/abstract) to adjust for the ascertainment bias. Please note that,you **must** provide the prevalence information for **all** binary traits if you would like to enable the adjustment.
 
+- **keep-ambig**
+
+  Retain ambiguous SNPs. Should only use it when the base and target are originated from the same chip.
+
 - **--print-snp**
 
   Print all the SNPs that are included in the best threshold into the [Name].[Base Name].snp file
+
+- **--score**
+ 
+  Method to handle missing genotypes. By default, final scores are averages of valid per-allele scores with missing genotypes contribute an amount proportional to imputed allele frequency. To throw out missing observations instead (decreasing the denominator in the final average when this happens), use the **no_mean_imputation** modifier. Alternatively, you can use the **center** modifier to shift all scores to mean zero.
 
 - **--thread**
 
