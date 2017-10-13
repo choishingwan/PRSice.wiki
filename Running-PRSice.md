@@ -15,7 +15,9 @@ To perform PRSice, you will need
 
 *Note: You should first perform quality control on your genotype file before passing it to PRSice*
 > You can do that using PLINK. A good starting point is
+
 > *plink --bfile <target> --maf 0.05 --mind 0.1 --geno 0.1 --hwe 1e-6 --make-just-bim --make-just-fam --out <target>.qc*
+
 > Then you can add *--keep <target>.qc.fam --extract <target>.qc.bim* to PRSice command to filter out
 the samples and SNPs
 
