@@ -1,0 +1,51 @@
+# For Developers
+
+1. [Prerequisites](#prerequisites)
+2. [Getting Binaries](#getting-binaries)
+3. [Building](#building)
+
+## Prerequisites
+For the C++ executable
+1. GCC version 4.8.1 or higher
+2. CMake version 3.1 or higher (Optional)
+
+*Note: The Boost and Eigen C++ libraries are included in the source code.*
+
+For plotting, you will require
+
+1. R
+2. ggplot2
+3. data.table
+4. optparse
+
+*NOTE: If you provide the --dir <directory> option, the Rscript will try to install the required packages in <director> automatically, providing that you've got the internet access*
+
+## Getting Binaries
+For people using Linux, the easiest way to use PRSice will be to download the binary file from [here](https://github.com/choishingwan/PRSice/releases/)
+
+## Building
+You only need to build the c++ binary file
+###Unix/Linux/Mac
+If you have **cmake** version 3.1 or higher:
+```bash
+git clone https://github.com/choishingwan/PRSice.git
+cd PRSice
+git checkout beta_testing
+mkdir build
+cd build
+cmake ../
+make
+```
+And the binary will be located under *PRSice/bin/*
+
+If you don't have **cmake**, you can run (with some amendment to the Makefile)
+```bash
+git clone https://github.com/choishingwan/PRSice.git
+git checkout beta_testing
+cd PRSice
+make
+```
+and the binary will be located under *PRSice/*
+
+### Windows
+Currently not supported

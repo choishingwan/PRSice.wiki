@@ -1,7 +1,6 @@
-# Background
-1. [[Home | Home]]
-2. [[Getting Started|Getting Started]]
-3. [[Change Log | Change Log]]
+# Getting Started
+1. [[Getting Started | Getting Started]]
+2. [[Change Log | Change Log]]
 
 # Instructions
 1. [[Running PRSice | Running PRSice]]
@@ -11,3 +10,5 @@
 
 # Dosage Data
 1. [[Dosage Data | Dosage Data]]
+# Developers
+1. [[For Developers | For Developers]]
