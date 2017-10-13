@@ -1,5 +1,7 @@
 # Contents
 1. [Differences from previous version of PRSice](#comparing-with-previous-version)
+2. [New Features](#new-features)
+3. [Preparation](#preparation)
 2. [Too long; Don't Read](#tldr)
   1. [Binary Traits](#binary-traits)
   2. [Quantitative Traits](#quantitative-traits)
@@ -25,12 +27,12 @@ compared to previous version:
   > NOTE: A simple, *plink --file PREFIX --make-bed --out PREFIX* using plink should give you the binary files
 
 6. We now support the [bgen v1.2](http://www.well.ox.ac.uk/~gav/bgen_format/) format. You just need to add *--type bgen* to your command
-8. We now follow the default of PLINK. All file should contain both `FID` and `IID` information. You can return to the behaviour of old PRSice using the *--ignore-fid* option.
-9. Allow for *--keep* or *--remove* of samples directly. You can also select samples on the LD reference file by using *--keep-ld* or *--remove-ld*
-10. Also allow for *--exclude* or *--extract* to select SNPs directly
-11. Some parameter's name was changed. i.e. *covary*, *user.covariate.file*, *covariates* are now replaced by *--cov-file* *--cov-col*. *pheno.header* is replaced by *--pheno-col*
-12. We currently filter out the Sex chromosome from the analysis due to the added complexity of handling haploid chromosomes
-13. We no longer support multiple base input. You can use simple bash script to achieve the same results. This allow a better organization of the PRSice code.
+7. We now follow the default of PLINK. All file should contain both `FID` and `IID` information. You can return to the behaviour of old PRSice using the *--ignore-fid* option.
+8. Allow for *--keep* or *--remove* of samples directly. You can also select samples on the LD reference file by using *--keep-ld* or *--remove-ld*
+9. Also allow for *--exclude* or *--extract* to select SNPs directly
+10. Some parameter's name was changed. i.e. *covary*, *user.covariate.file*, *covariates* are now replaced by *--cov-file* *--cov-col*. *pheno.header* is replaced by *--pheno-col*
+11. We currently filter out the Sex chromosome from the analysis due to the added complexity of handling haploid chromosomes
+12. We no longer support multiple base input. You can use simple bash script to achieve the same results. This allow a better organization of the PRSice code.
 
 > For example, you can do
 ```
@@ -39,40 +41,59 @@ do
   RScript PRSice.R --prsice PRSice --base ${i} --out ${i}.out --target ${target}
 done
 ```
-to automatically run all base analysis
+> to automatically run all base analysis
 
-7. There are some new features including *--print-snp*, *--perm*, *--prevalence*, and *--ignore-fid*
+13. The list of SNPs used for the construction of the best PRS can be obtained using *--print-snp*
+14. Empirical p-value, accounting for multiple testing and over-fitting, can be obtained using *--perm*
+15. Ascertainment bias can now be adjusted using *--prevalence** option
+16. A extra quantile containing specific samples can be formed using *--quant-extract*
 
+# Preparation
+To perform PRSice, you will need
+## Input
+- PRSice.R file: A wrapper for the PRSice binary and for plotting
+- PRSice binary file: Perform all analysis except plotting
+- Base data set: GWAS summary results, which the PRS is based on
+- Target data set: Raw genotype data of "target phenotype". Can be in the form of  [PLINK binary](https://www.cog-genomics.org/plink2/formats#bed) or [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/)
 
-# TL;DR
-For the impatient:
-## Binary Traits
-Assume your PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
+## Outputs
+- Figures illustrating the model fit of the PRS analyses
+- Data on the model-fit of the PRS analyses
+- PRS for each individual in the target data (for best-fit PRS as default)
+
+# Running PRSice
+In most case, you can simply run PRSice using the following command, assuming your
+PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
+
+## Binary Trait
+For binary traits, you can use the following command
 ``` bash
 Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---binary-target T \
 --thread 1 \
---beta F \
 --full \
---fastscore
+<b>--stat OR</b> \
+<b>--binary-target T</b>
 ```
-
-## Quantitative Traits
+## Quantitative Trait
+For quantitative traits, you can use
 ``` bash
 Rscript PRSice.R --dir . \
 --prsice ./bin/PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
---pheno-file TOY_TARGET_QUANTITATIVE.pheno \
---binary-target F \
 --thread 1 \
---beta T \
 --full \
---fastscore
+<b>--stat BETA</b> \
+<b>--binary-target F</b>
 ```
+
+>Note: The default of PRSice is based on the header of your base file:
+> 1. When *BETA* (case insensitive) is found in the header and *--stat* was not provided, *--beta* will be added to your command.
+and if *--binary-target* was not provided, *--binary-target F* will be added to your command
+> 2. When *OR* (case insensitive) is found in the header and *--binary-target* was not provided, *--binary-target T* will be added to your command
 
 # Input Data
 ## Base Data set
