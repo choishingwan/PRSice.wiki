@@ -2,8 +2,8 @@
 1. [[Getting Started | Home]]
 2. [[Change Log | Change Log]]
 
-# Instructions
-1. [[Running PRSice | Running PRSice]]
+# PRSice
+1. [[Quick Start | Running PRSice]]
 2. [[Set base analysis | PRSet]]
 4. [[Step by Step Tutorial | Step by Step Tutorial]]
 5. [[Command line options |Detail on command line options]]

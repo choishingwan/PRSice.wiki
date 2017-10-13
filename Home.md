@@ -44,11 +44,14 @@ For more details on the authors, see:
 
 - [Dr Paul O'Reilly](http://www.pauloreilly.info/)
 
-The new version of PRSice has a dramatic speed-up (mainly due to C++ code), reduced storage requirements, and was written by:
+PRSet is developed and test run by [Yunfeng Ruan](https://www.researchgate.net/profile/Yunfeng_Ruan2)
+
+The new version and functionality of PRSice is written by:
 
 - [Dr Shing Wan Choi](https://choishingwan.github.io)
 
+
 ## Acknowledgement
 PRSice is a software package written in C++ (main) and R (plotting).
-The code for clumping is based on code by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software).
-[Boost library](http://www.boost.org/) and [Eigen C++](eigen.tuxfamily.org) are also used.
+The code is based extensively on the algorithm written in PLINK by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software).
+We also utilize the [Boost library](http://www.boost.org/) and [Eigen C++](eigen.tuxfamily.org).
