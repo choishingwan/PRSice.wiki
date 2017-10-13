@@ -1,5 +1,5 @@
 # Getting Started
-1. [[Getting Started | Getting Started]]
+1. [[Getting Started | Home]]
 2. [[Change Log | Change Log]]
 
 # Instructions
