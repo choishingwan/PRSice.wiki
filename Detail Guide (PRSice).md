@@ -6,6 +6,11 @@
        2. [BGEN](#bgen)
     3. [LD Reference](#ld-reference)
 2. [Outputs](#outputs)
+   1. [Figures](#figures)
+   2. [PRS Model Fit](#prs-model-fit)
+   3. [Individual PRS](#scores-for-each-individual)
+   4. [Summary Information](#summary-information)
+   5. [Log File](#log-file)
 
 # Input Data
 ## Base Dataset
@@ -120,6 +125,7 @@ An example bar plot:
 If `--fastscore` is not specified, a high-resolution plot named [Name]\_HIGH-RES\_PLOT\_[date].png will be generated.
 This plot present the model fit of PRS calculated at all P-value thresholds.
 A green line connects points showing the model fit at the broad P-value thresholds used in the corresponding bar plot are also added.
+Finally, a red horizontal line is drawn to show the best threshold.
 An example high-resolution plot:
 [[https://github.com/choishingwan/PRSice/blob/beta_testing/img/HIGH-RES_PLOT.png|alt=prsice.highres.plot]]
 
@@ -130,16 +136,50 @@ An example quantile plot:
 
 ## PRS model-fit
 A file containing the PRS model fit across thresholds is named [Name].prsice; this is stored as
-Threshold, R2, P-value, Coefficient, Number of SNPs at this threshold
+
+Threshold, R2, P-value, Coefficient, and Number of SNPs at this threshold
 
 ## Scores for each individual
 A file containing PRS for each individual at the best-fit PRS named
 
-[Name].best;
+[Name].best is provide.
+This file has the format of:
 
-[Name].all.score (if `--all` is used);
+FID,IID,PRS at best threshold, Has Phenotype
 
-Please note, if `--all options is used, the PRS for each individual at all threshold will be given.
+Where the has phenotype column indicate whether the sample contain all the required phenotype for PRSice
+analysis (e.g. Samples with missing phenotype/covariate will not be included in the regression. These samples
+  will be indicated as "No" under the has phenotype column)
+
+If `--all` option is used, a file named
+
+[Name].all.score is also generated
+
+
+Please note, if `--all` options is used, the PRS for each individual at all threshold will be given.
 In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
 
-*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here|Detail on command line options]].*
+*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here | Detail on command line options]].*
+
+## Summary Information
+Information of the best model fit of each phenotype and gene set is stored in [Name].summary.
+The summary file contain the following fields:
+
+1. Phenotype - Name of Phenotype
+2. Set - Name of Gene Set
+3. Threshold - Best P-value Threshold
+4. PRS.R2 - Variance explained by the PRS. If prevalence is provided, this will be adjusted for ascertainment
+5. Full.R2 - Variance explained by the full model (including the covariates). If prevalence is provided, this will be adjusted for ascertainment
+6. Null.R2 - Variance explained by the covariates. If prevalence is provided, this will be adjusted for ascertainment
+7. Prevalence - Population prevalence as indicated by the user. "-" if not provided.
+8. Coefficient - Regression coefficient of the model. Can provide insight of the direction of effect.
+9. P - P value of the model fit
+10. Num_SNP - Number of SNPs included in the model
+11. Empirical-P - Only provided if permutation is performed. This is the empirical p-value and should account for multiple testing and over-fitting
+
+## Log File
+We value reproducible research. Therefore we try our best to make replicating PRSice run easier.
+For every PRSice run, a log file named [Name].log is generated which contain the all the commands
+used for the analysis and information regarding filtering, field selected etc.
+
+This also allow users to quickly identify problems in the input dataset.
