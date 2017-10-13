@@ -1,10 +1,10 @@
 # Content
 1. [Input Data](#input-data)
-  1. [Base Dataset](#base-dataset)
-  2. [Target Dataset](#target-dataset)
-    1. [PLINK Binary](#plink-binary)
-    2. [BGEN](#bgen)
-  3. [LD Reference](#ld-reference)
+    1. [Base Dataset](#base-dataset)
+    2. [Target Dataset](#target-dataset)
+      1. [PLINK Binary](#plink-binary)
+      2. [BGEN](#bgen)
+    3. [LD Reference](#ld-reference)
 2. [Outputs](#outputs)
 
 # Input Data
