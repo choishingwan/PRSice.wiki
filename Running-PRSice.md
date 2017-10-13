@@ -1,9 +1,9 @@
 # Contents
 1. [Preparation](#preparation)
-  1. [Input](#input)
+    1. [Input](#input)
 2. [Running PRSice](#running-prsice)
-  1. [Binary Traits](#binary-traits)
-  2. [Quantitative Traits](#quantitative-traits)
+    1. [Binary Traits](#binary-traits)
+    2. [Quantitative Traits](#quantitative-traits)
 
 # Preparation
 To perform PRSice, you will need
