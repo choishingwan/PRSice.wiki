@@ -165,17 +165,17 @@ In the event where the target sample size is large and a lot of threshold are te
 Information of the best model fit of each phenotype and gene set is stored in [Name].summary.
 The summary file contain the following fields:
 
-1. Phenotype - Name of Phenotype
-2. Set - Name of Gene Set
-3. Threshold - Best P-value Threshold
-4. PRS.R2 - Variance explained by the PRS. If prevalence is provided, this will be adjusted for ascertainment
-5. Full.R2 - Variance explained by the full model (including the covariates). If prevalence is provided, this will be adjusted for ascertainment
-6. Null.R2 - Variance explained by the covariates. If prevalence is provided, this will be adjusted for ascertainment
-7. Prevalence - Population prevalence as indicated by the user. "-" if not provided.
-8. Coefficient - Regression coefficient of the model. Can provide insight of the direction of effect.
-9. P - P value of the model fit
-10. Num_SNP - Number of SNPs included in the model
-11. Empirical-P - Only provided if permutation is performed. This is the empirical p-value and should account for multiple testing and over-fitting
+1. **Phenotype** - Name of Phenotype
+2. **Set** - Name of Gene Set
+3. **Threshold** - Best P-value Threshold
+4. **PRS.R2** - Variance explained by the PRS. If prevalence is provided, this will be adjusted for ascertainment
+5. **Full.R2** - Variance explained by the full model (including the covariates). If prevalence is provided, this will be adjusted for ascertainment
+6. **Null.R2** - Variance explained by the covariates. If prevalence is provided, this will be adjusted for ascertainment
+7. **Prevalence** - Population prevalence as indicated by the user. "-" if not provided.
+8. **Coefficient** - Regression coefficient of the model. Can provide insight of the direction of effect.
+9. **P** - P value of the model fit
+10. **Num_SNP** - Number of SNPs included in the model
+11. **Empirical-P** - Only provided if permutation is performed. This is the empirical p-value and should account for multiple testing and over-fitting
 
 ## Log File
 We value reproducible research. Therefore we try our best to make replicating PRSice run easier.
