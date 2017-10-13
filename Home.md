@@ -17,17 +17,10 @@ Features includes
 | Linux 64-bit | [download](https://github.com/choishingwan/PRSice/releases/download/2.0.12.beta/PRSice_linux) |
 | Linux 32-bit | download |
 | OS X 64-bit | download |
+
 *Note: We currently do not support windows.*
 
-# Content
-1. [Prerequisites](#prerequisites)
-2. [Citation](#citation)
-3. [Support](#support)
-4. [Authors](#authors)
-5. [Acknowledgement](#acknowledgement)
-
-
-## Prerequisites
+## Other Requirements
 
 You will need [R](https://www.r-project.org/) for plotting the graphs. (We have tested on R 3.2.3+).
 
