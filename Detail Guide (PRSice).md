@@ -109,10 +109,24 @@ will be used as the LD reference panel
 
 # Outputs
 ## Figures
-* A bar plot [Name]\_BARPLOT\_[date].png , where [date] is today’s date and [Name] is the output name specified using `--output`, is generated, displaying the model fit of the PRS at different broad P-value threshold.
-* A high-resolution plot named [Name]\_HIGH-RES_PLOT\_[date].png , where [date] is today’s date, displaying the model fit of PRS calculated at a large number Pvalue thresholds. A green line connects points showing the model fit at the broad
-P-value thresholds used in the corresponding bar plot.
-* Quantile plots may also be optionally drawn to illustrate the effect of increasing score on predicted risk of phenotype. These will be named [Name]\_QUANTILES\_PLOT.png; To output the quantile plot, please use the `--quantile [number of quantile]` option.
+>Hereon, we will assume [Name] is the output prefix specified using `--output` and [date] is the date when the analysis was performed.
+
+PRSice will always generate a bar plot displaying the model fit of the PRS at P-value threshold as indicated by `--bar-levels`:
+The plot will be named as [Name]\_BARPLOT\_[date].png , where [date] is today’s date and [Name] is the output name specified using `--output`.
+An example bar plot:
+[[https://github.com/choishingwan/PRSice/blob/beta_testing/img/BARPLOT.png|alt=prsice.barchart]]
+
+
+If `--fastscore` is not specified, a high-resolution plot named [Name]\_HIGH-RES\_PLOT\_[date].png will be generated.
+This plot present the model fit of PRS calculated at all P-value thresholds.
+A green line connects points showing the model fit at the broad P-value thresholds used in the corresponding bar plot are also added.
+An example high-resolution plot:
+[[https://github.com/choishingwan/PRSice/blob/beta_testing/img/HIGH-RES_PLOT.png|alt=prsice.highres.plot]]
+
+If `--quantile [number of quantile]` is specified, a quantile plot named [Name]\_QUANTILE\_PLOT\_[date].png will be generated.
+The quantile plot provide an illustration of the effect of increaseing PRS on predcited risk of phenotype.
+An example quantile plot:
+[[https://github.com/choishingwan/PRSice/blob/beta_testing/img/QUANTILES_PLOT.png|alt=prsice.quantile.plot]]
 
 ## PRS model-fit
 A file containing the PRS model fit across thresholds is named [Name].prsice; this is stored as
