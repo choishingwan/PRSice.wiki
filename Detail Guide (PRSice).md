@@ -1,6 +1,11 @@
 # Content
 1. [Input Data](#input-data)
   1. [Base Dataset](#base-dataset)
+  2. [Target Dataset](#target-dataset)
+    1. [PLINK Binary](#plink-binary)
+    2. [BGEN](#bgen)
+  3. [LD Reference](#ld-reference)
+2. [Outputs](#outputs)
 
 # Input Data
 ## Base Dataset
@@ -51,14 +56,56 @@ PRSice will ignore any columns that were not found in your file (e.g. If you spe
   then PRSice will treat it as if no *A2* information is presented)
 
 
-## Target Data set
-The target data set must be supplied in PLINK binary format, with the extensions .bed .bim .fam - where bed contains compressed genotype data. Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
+## Target Dataset
+Currently we support two different formats
+### PLINK Binary
+A target dataset in PLINK binary format must consist of three files: **.bed**, **.bim**, and a **.fam** file - where bed contains the compressed genotype data, bim contains the SNP information and fam contains the family information.
 
+The **.bed** and **.bim** file must have the same prefix. If you want to use a **.fam** file have a different prefix from the **.bed** and **.bim** file, you can do
+```
+--target \<bim bed prefix\>,\<fam file\>
+```
+*WARNING: You MUST ensure the fam file contains the correct number of samples as that will cause huge problem when reading the binary file*
+
+Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
 >NOTE: -9 will NOT be considered as missing for quantitative traits
 
-## PRSice Executable File
-You must provide the path to the PRSice executable file.
+If your binary file is separated into individual chromosomes, then you can place an # in place of the chromosome number.
+PRSice will automatically substitute # with 1-22
+i.e. If your files are chr1.<bed|bim|fam>,chr2.<bed|bim|fam>,...,chr22.<bed|bim|fam>, just use
+```
+--target chr#
+```
+(We don't do the substitution if an external fam file is provided as all chromosome should
+have the same fam file. Just use the fam file from either one of the chromosome is ok)
 
+### BGEN
+We also support BGEN v1.2, you simply add `--type bgen` to your PRSice command
+
+As BGEN does not store the phenotype information and sometime not even the sample ID, you **must** provide
+a phenotype file (`--pheno-file`) for PRSice to run (Yes, even for `--no-regress`, we might loosen this requirement later on).
+
+With BGEN, a number of other PRSice options become effective:
+- `--hard`: Normally, with BGEN format, we will calculate the PRS using the dosage information.
+But you can ask for hard-thresholding by using the `--hard` option. Then we will code the SNP as the genotype with
+probability larger than threshold specified by `--hard-thres`. If no such genotype is presented, the SNP will be
+coded as missing
+- `--hard-thres`: The genotype probability threshold. SNPs with no genotype having a probability larger than this
+threshold will be treated as missing
+
+## LD reference
+When your target sample is small (e.g. < 500 samples), you might want to use an external reference panel
+to improve the LD estimation for clumping.
+
+The LD reference follows the same notion as the target dataset. Simply use
+```
+--ld \<LD refernce\>
+```
+to specify your LD reference panel file and `--ld-type` to specify the format
+
+When an LD reference file is not provided and `--no-clump` was not specified, the target file
+will be used as the LD reference panel
+*Note: If the LD reference panel is in bgen format, then it will always be hard coded when estimating the LD*
 
 # Outputs
 ## Figures
