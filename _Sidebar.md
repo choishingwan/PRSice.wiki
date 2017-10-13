@@ -15,7 +15,5 @@
 # Step by Step, PRS
 1. [[Step by Step Tutorial | Step by Step Tutorial]]
 
-# Dosage Data
-1. [[Dosage Data | Dosage Data]]
 # Developers
 1. [[For Developers | For Developers]]
