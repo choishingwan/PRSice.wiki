@@ -4,6 +4,7 @@
 
 # PRSice
 1. [[Quick Start | Running PRSice]]
+2. [[Detail Guide | Detail Guide (PRSice) ]]
 2. [[Set base analysis | PRSet]]
 4. [[Step by Step Tutorial | Step by Step Tutorial]]
 5. [[Command line options |Detail on command line options]]

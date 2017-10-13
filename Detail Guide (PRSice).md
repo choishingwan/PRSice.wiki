@@ -1,0 +1,70 @@
+
+# Input Data
+## Base Data set
+Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype.
+If you are using output from PLINK, then please make sure there is a column for the effect allele (A1) and specify it with `--A1` option.
+On the other hand, if you are using another form of output, then you can provide the column headers using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options (or else change the headers in the file directly).
+For PRSice to run, the base file must contain the effect allele (--A1), effect size estimates (--stat), p-value for association (--pvalue), and the snp id (--snp).
+
+If the input file does not contain the column header, then you can specify the column using their index (start counting from 0) with the `--index` flag.
+
+e.g. if the first column of the file contains the p-value information, you can use:
+``
+--pvalue 0 --index
+``
+
+Below is an example input file:
+
+|SNP|CHR|BP|A1|A2|OR|SE|P
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|rs3094315|1|752566|A|G|0.9912|0.0229|0.7009|
+|rs3131972|1|752721|A|G|1.007|0.0228|0.769|
+|rs3131971|1|752894|T|C|1.003|0.0232|0.8962|
+
+and the parameters can either be
+
+``
+--snp SNP --chr CHR --bp BP --A1 A1 --A2 A2 --stat OR --se SE --pvalue P
+``
+
+or
+
+``
+--snp 0 --chr 1 --bp 2 --A1 3 --A2 4 --stat 5 --se 6 --pvalue 7 --index
+``
+
+*Note: PRSice currently only supports autosomal SNPs.*
+
+Strand flips are automatically detected and accounted for
+
+## Target Data set
+The target data set must be supplied in PLINK binary format, with the extensions .bed .bim .fam - where bed contains compressed genotype data. Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
+
+>NOTE: -9 will NOT be considered as missing for quantitative traits
+
+## PRSice Executable File
+You must provide the path to the PRSice executable file.
+
+
+# Outputs
+## Figures
+* A bar plot [Name]\_BARPLOT\_[date].png , where [date] is today’s date and [Name] is the output name specified using `--output`, is generated, displaying the model fit of the PRS at different broad P-value threshold.
+* A high-resolution plot named [Name]\_HIGH-RES_PLOT\_[date].png , where [date] is today’s date, displaying the model fit of PRS calculated at a large number Pvalue thresholds. A green line connects points showing the model fit at the broad
+P-value thresholds used in the corresponding bar plot.
+* Quantile plots may also be optionally drawn to illustrate the effect of increasing score on predicted risk of phenotype. These will be named [Name]\_QUANTILES\_PLOT.png; To output the quantile plot, please use the `--quantile [number of quantile]` option.
+
+## PRS model-fit
+A file containing the PRS model fit across thresholds is named [Name].prsice; this is stored as
+Threshold, R2, P-value, Coefficient, Number of SNPs at this threshold
+
+## Scores for each individual
+A file containing PRS for each individual at the best-fit PRS named
+
+[Name].best;
+
+[Name].all.score (if `--all` is used);
+
+Please note, if `--all options is used, the PRS for each individual at all threshold will be given.
+In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
+
+*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here|Detail on command line options]].*
