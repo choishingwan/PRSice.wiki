@@ -66,7 +66,9 @@ Currently we support two different formats
 ### PLINK Binary
 A target dataset in PLINK binary format must consist of three files: **.bed**, **.bim**, and a **.fam** file - where bed contains the compressed genotype data, bim contains the SNP information and fam contains the family information.
 
-The **.bed** and **.bim** file must have the same prefix. If you want to use a **.fam** file have a different prefix from the **.bed** and **.bim** file, you can do
+The **.bed** and **.bim** file must have the same prefix. Currently we only support a SNP major PLINK input.
+
+If you want to use a **.fam** file have a different prefix from the **.bed** and **.bim** file, you can do
 ```
 --target \<bim bed prefix\>,\<fam file\>
 ```

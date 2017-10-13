@@ -1,8 +1,16 @@
-# For Developers
+# Content
+1. [Development Decisions](#development-decisions)
 
 1. [Prerequisites](#prerequisites)
 2. [Getting Binaries](#getting-binaries)
 3. [Building](#building)
+
+# Development Decisions
+Here outline some of our decisions during the development of PRSice
+
+1. While it is straightforward to support BGEN v1.3, we on purposely disabled its support to avoid the inclusion of the zstd library. This is because
+   1. UKBB is v1.2
+   2. I am not familiar with the licensing of zstd library
 
 ## Prerequisites
 For the C++ executable
