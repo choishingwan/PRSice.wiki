@@ -13,6 +13,15 @@ To perform PRSice, you will need
 - Base data set: GWAS summary results, which the PRS is based on
 - Target data set: Raw genotype data of "target phenotype". Can be in the form of  [PLINK binary](https://www.cog-genomics.org/plink2/formats#bed) or [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/)
 
+*Note: You should first perform quality control on your genotype file before passing it to PRSice*
+> You can do that using PLINK. A good starting point is
+*plink --bfile <target> --maf 0.05 --mind 0.1 --geno 0.1 --hwe 1e-6 --make-just-bim --make-just-fam --out <target>.qc*
+> Then you can add *--keep <target>.qc.fam --extract <target>.qc.bim* to PRSice command to filter out
+the samples and SNPs
+*Note note: You should also remove related samples. But that will require more than a one-liner. Please refer
+to our detailed tutorial for more information*
+
+
 # Running PRSice
 In most case, you can simply run PRSice using the following command, assuming your
 PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
