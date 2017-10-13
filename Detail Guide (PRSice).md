@@ -1,12 +1,15 @@
+# Content
+1. [Input Data](#input-data)
+  1. [Base Dataset](#base-dataset)
 
 # Input Data
-## Base Data set
+## Base Dataset
 Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype.
 If you are using output from PLINK, then please make sure there is a column for the effect allele (A1) and specify it with `--A1` option.
 On the other hand, if you are using another form of output, then you can provide the column headers using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options (or else change the headers in the file directly).
-For PRSice to run, the base file must contain the effect allele (--A1), effect size estimates (--stat), p-value for association (--pvalue), and the snp id (--snp).
+> For PRSice to run, the base file must contain the effect allele (--A1), effect size estimates (--stat), p-value for association (--pvalue), and the snp id (--snp).
 
-If the input file does not contain the column header, then you can specify the column using their index (start counting from 0) with the `--index` flag.
+If the input file does not contain a column header, then you can specify the column using their index (start counting from 0) with the `--index` flag.
 
 e.g. if the first column of the file contains the p-value information, you can use:
 ``
@@ -15,7 +18,7 @@ e.g. if the first column of the file contains the p-value information, you can u
 
 Below is an example input file:
 
-|SNP|CHR|BP|A1|A2|OR|SE|P
+|SNP|CHR|BP|A1|A2|OR|SE|P|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |rs3094315|1|752566|A|G|0.9912|0.0229|0.7009|
 |rs3131972|1|752721|A|G|1.007|0.0228|0.769|
@@ -33,9 +36,20 @@ or
 --snp 0 --chr 1 --bp 2 --A1 3 --A2 4 --stat 5 --se 6 --pvalue 7 --index
 ``
 
-*Note: PRSice currently only supports autosomal SNPs.*
-
 Strand flips are automatically detected and accounted for
+
+If an imputation info score or the minor allele frequencies (MAF) are also included in the file, you can use
+*--info-base \<Info Name\>,\<Info Threshold\>* and *--maf-base \<MAF Name\>,\<MAF Threshold\>* to filter
+SNPs based on their INFO score and MAF respectively.
+
+By default, PRSice will look for the following column names automatically from your base file header if *--index* was not provided:
+> CHR, BP, A1, A2, SNP, P, INFO, SE (case sensitive) and OR / BETA (case insensitive)
+
+If you don't want the specific column to be included e.g. You don't want to perform info score filtering but your file contains an
+INFO column, you can specify a random string for the column input (Make sure this string does not appears in your column header).
+PRSice will ignore any columns that were not found in your file (e.g. If you specified *--A2 B* but none of your column header is *B*,
+  then PRSice will treat it as if no *A2* information is presented)
+
 
 ## Target Data set
 The target data set must be supplied in PLINK binary format, with the extensions .bed .bim .fam - where bed contains compressed genotype data. Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
