@@ -31,7 +31,7 @@ You will need [R](https://www.r-project.org/) for plotting the graphs. (We have 
 *NOTE: All required packages can be automatically downloaded by PRSice using the --dir <directory> option.*
 *For example*
 ```bash
-Rscript PRSice.R --prsice PRSice --dir <directory> 
+Rscript PRSice.R --dir <directory> 
 ```
 *will install all required packages in \<directory\>*
 
