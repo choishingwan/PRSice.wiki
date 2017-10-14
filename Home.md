@@ -21,6 +21,9 @@ Some of the features include:
 
 *Note: PRSice-2 does not currently support Windows (to appear soon).*
 
+# Quick Start
+For Quick start use, please refer to [[here | Running PRSice]]
+
 ## Other Requirements
 
 You will need [R](https://www.r-project.org/) for plotting the graphs. (We have tested on R 3.2.3+).
