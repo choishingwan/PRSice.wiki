@@ -29,7 +29,11 @@ For Quick start use, please refer to [[here | Running PRSice]]
 You will need [R](https://www.r-project.org/) for plotting the graphs. (We have tested on R 3.2.3+).
 
 *NOTE: All required packages can be automatically downloaded by PRSice using the --dir <directory> option.*
-
+*For example*
+```bash
+Rscript PRSice.R --prsice PRSice --dir <directory> 
+```
+*will install all required packages in \<directory\>*
 
 ## Citation
 If you use PRSice, then please cite:
