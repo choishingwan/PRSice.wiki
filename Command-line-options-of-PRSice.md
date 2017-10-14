@@ -7,6 +7,9 @@
 6. [Plotting Related Parameters](#plotting-related-parameters)
 7. [PRSet Parameters](#prset-parameters)
 8. [Parameters Controlling P-value Thresholding](#parameters-controlling-p-value-thresholding)
+9. [PRSlice Related Parameter](#prslice-related-parameter)
+10. [Target File Related Parameters](#target-file-related-parameters)
+11. [Miscellaneous Options](#miscellaneous-options)
 
 # General Usage
 `usage: Rscript PRSice.R [options] <-b base_file> <-t target_file> <--prsice prsice_location>`
@@ -294,8 +297,8 @@ the PRSice binary
   proportional to imputed allele frequency. To throw
   out missing observations instead (decreasing the
   denominator in the final average when this happens),
-  use the 'no_mean_imputation' modifier. Alternatively,
-  you can use the 'center' modifier to shift all scores
+  use the '*no_mean_imputation*' modifier. Alternatively,
+  you can use the '*center*' modifier to shift all scores
   to mean zero.
 
 - **--upper | -u**
@@ -307,49 +310,80 @@ the PRSice binary
   *NOTE: Currently not implemented as we don't have the manpower to empirically
   analysis the performance/viability of this method*
 
-\nTarget File:\n
-    --binary-target         Indicate whether the target phenotype\n
-                            is binary or not. Either T or F should be\n
-                            provided where T represent a binary phenotype.\n
-                            For multiple phenotypes, the input should be\n
-                            separated by comma without space. Default: T\n
-    --keep                  File containing the sample(s) to be extracted from\n
-                            the target file. First column should be FID and\n
-                            the second column should be IID. If --ignore-fid is\n
-                            set, first column should be IID\n
-                            Mutually exclusive from --remove\n
-    --remove                File containing the sample(s) to be removed from\n
-                            the target file. First column should be FID and\n
-                            the second column should be IID. If --ignore-fid is\n
-                            set, first column should be IID\n
-                            Mutually exclusive from --keep\n
-    --pheno-file    | -f    Phenotype file containing the phenotype(s).\n
-                            First column must be FID of the samples and\n
-                            the second column must be IID of the samples.\n
-                            When --ignore-fid is set, first column must\n
-                            be the IID of the samples.\n
-                            Must contain a header if --pheno-col is\n
-                            specified\n
-    --pheno-col             Headers of phenotypes to be included from the\n
-                            phenotype file\n
-    --prevalence    | -k    Prevalence of all binary trait. If provided\n
-                            will adjust the ascertainment bias of the R2.\n
-                            Note that when multiple binary trait is found,\n
-                            prevalence information must be provided for\n
-                            all of them (Either adjust all binary traits,\n
-                            or don't adjust at all)\n
-    --nonfounders           Keep the nonfounders in the analysis\n
-                            Note: They will still be excluded from LD calculation\n
-    --target        | -t    Target genotype file. Currently support\n
-                            both BGEN and binary PLINK format. For \n
-                            multiple chromosome input, simply substitute\n
-                            the chromosome number with #. PRSice will\n
-                            automatically replace # with 1-22\n
-    --type                  File type of the target file. Support bed \n
-                            (binary plink) and bgen format. Default: bed\n
-\nMisc:\n
-    --all                   Output PRS for ALL threshold. WARNING: This\n
-                            will generate a huge file\n
+# Target File Related Parameters
+- **--binary-target**
+
+  Indicate whether the target phenotype
+  is binary or not. Either T or F should be
+  provided where T represent a binary phenotype.
+  For multiple phenotypes, the input should be
+  separated by comma without space.
+
+- **--keep**
+
+  File containing the sample(s) to be extracted from
+  the target file. First column should be FID and
+  the second column should be IID. If *--ignore-fid* is
+  set, first column should be IID
+  Mutually exclusive from *--remove*
+
+- **--remove**
+
+  File containing the sample(s) to be removed from
+  the target file. First column should be FID and
+  the second column should be IID. If *--ignore-fid is*
+  set, first column should be IID
+  Mutually exclusive from *--keep*
+
+- **--pheno-file | -f**
+
+  Phenotype file containing the phenotype(s).
+  First column must be FID of the samples and
+  the second column must be IID of the samples.
+  When *--ignore-fid* is set, first column must
+  be the IID of the samples. Must contain a
+  header if --pheno-col is specified
+
+- **--pheno-col**
+
+  Headers of phenotypes to be included from the phenotype file.
+  When multiple phenotypes are provided, the phenotype name will be
+  used as part of the file output prefix
+
+- **--prevalence | -k**
+
+  Prevalence of all binary trait. If provided
+  will adjust the ascertainment bias of the R2.
+  Note that when multiple binary trait is found,
+  prevalence information must be provided for
+  all of them (Either adjust all binary traits,
+  or don't adjust at all). For example, if there are
+  3 traits A, B and C where A and C are binary traits with population
+  prevalence of 0.1 and 0.2 respectively. The correct input should be
+  *--binary-target T,F,T --prevalence 0.1,0.2*
+
+- **--nonfounders**
+  By default, PRSice will exclude all nonfounders from the analysis.
+  When this flag is set, nonfounders will be included in the
+  regression model but will still be excluded from LD estimation.
+
+- **--target | -t**
+
+  Target genotype file. Currently support both BGEN and binary PLINK format.
+  For multiple chromosome input, simply substitute the chromosome number
+   with #. PRSice will automatically replace # with 1-22
+
+- **--type**
+
+  File type of the target file. Support bed (binary plink) and bgen format. Default: bed
+
+# Miscellaneous Options
+
+- **--all**
+
+  Output PRS for **ALL** threshold into the \<prefix\>.all.score file.
+  WARNING: This will generate a huge file. Currently only allowed when
+  *--fastscore* is set
 
 - **--dir \<Directory to install packages\>**
 
