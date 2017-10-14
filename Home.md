@@ -19,7 +19,7 @@ Some of the features include:
 | Linux 32-bit | download |
 | OS X 64-bit | download |
 
-*Note: We currently do not support windows.*
+*Note: PRSice-2 does not currently support Windows (to appear soon).*
 
 ## Other Requirements
 
