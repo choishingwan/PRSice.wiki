@@ -393,26 +393,58 @@ the PRSice binary
   - *data.table* : to increase speed of reading in files
   - *optparse* : for command line parsing
 
-    --exclude               File contains SNPs to be excluded from \n
-                            analysis\n
-    --extract               File contains SNPs to be included in the \n
-                            analysis\n
-    --ignore-fid            Ignore FID for all input. When this is set,\n
-                            first column of most file will be assume to\n
-                            be IID instead of FID\n
-    --logit_perm            When performing permutation, still use logistic\n
-                            regression instead of linear regression. This\n
-                            will substantially slow down PRSice\n
-    --keep-ambig            Keep ambiguous SNPs. Only use this option\n
-                            if you are certain that the base and target\n
-                            has the same A1 and A2 alleles\n
-    --out           | -o    Prefix for all file output\n
-    --perm                  Number of permutation to perform. This will\n
-                            generate the empirical p-value for the BEST\n
-                            threshold\n
-    --seed          | -s    Seed used for permutation. If not provided,\n
-    --print-snp             system time will be used as seed. When same\n
-                            seed and same input is provided, same result\n
-                            should be generated\n
-    --thread        | -n    Number of thread use\n
-    --help          | -h    Display this help message\n"
+- **--exclude**
+
+  File contains SNPs to be excluded from analysis
+
+- **--extract**
+
+  File contains SNPs to be included in the analysis
+
+- **--ignore-fid**
+
+    Ignore FID for all input. When this is set,
+    first column of most file will be assume to
+    be IID instead of FID
+
+- **--logit_perm**
+
+  When performing permutation, still use logistic
+  regression instead of linear regression. This
+  will substantially slow down PRSice
+
+- **--keep-ambig**
+
+  Ambiguous SNPs (e.g. A/T, C/G) are automatically discard by PRSice.
+  Setting this flag will retain all ambiguous SNPs. Only use this option
+  if you are certain that the base and target
+  has the same A1 and A2 alleles
+
+- **--out | -o**
+
+    Output prefix for all file output
+
+- **--perm**
+
+    Number of permutation to perform. This will generate
+    the empirical p-value for the BEST threshold
+
+- **--seed | -s**
+
+  Seed used for permutation. If not provided, system time will be used as seed.
+  When the same seed and the same input is provided, same result should be generated
+
+- **--print-snp**
+
+    Print all SNPs used to construct the best PRS
+
+- **--thread | -n**
+
+    Number of thread use. Mainly affect the speed of clumping and permutation.
+    *Note: You can use --thread max to as PRSice to use all available threads.
+    Similarly, PRSice will automatically detect the maximum number of thread
+    available and will limit the number of thread use accordingly*
+
+- **--help | -h**
+
+  Display the help messages
