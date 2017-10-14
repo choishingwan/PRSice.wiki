@@ -3,11 +3,12 @@
 2. [PRSice Binary](#prsice-binary)
 3. [Base File Related Commands](#base-file-related-commands)
 4. [Clumping Related Commands](#clumping-related-commands)
+5. [Covariate Related Parameters](#covariate-related-parameters)
 
 # General Usage
 `usage: Rscript PRSice.R [options] <-b base_file> <-t target_file> <--prsice prsice_location>`
 
-# PRSice Binary 
+# PRSice Binary
 - **--prsice**
 
   *--prsice* inform the location of the PRSice binary. You can also perform PRS using only the PRSice binary file (without the Rscript) with all non-plotting / R related parameters.
@@ -19,22 +20,22 @@
   For PRSice to run, the base file must contain the effect allele (`--A1`), effect size estimates (`--stat`), p-value for association (`--pvalue`), and the snp id (`--snp`).
 
 - **--beta**
-  
+
   This flag is used to indicate if the test statistic is in the form of BETA. When not set, test statistic is assumed to be in the form of Odd Ratios
 
 - **--A1**
- 
+
   Column header containing allele 1. This is the *effective allele* and in most case are also the minor allele.
-  As this naming is not standardized, different study might have different meaning for A1 and A2. 
+  As this naming is not standardized, different study might have different meaning for A1 and A2.
   Please make sure you have provided the correct column.
 
 - **--A2**
- 
+
   Column header containing allele 2. This is the *reference allele* and in most case are also the major allele.
-  As this naming is not standardized, different study might have different meaning for A1 and A2. 
+  As this naming is not standardized, different study might have different meaning for A1 and A2.
   Please make sure you have provided the correct column.
 
-- **--bp** 
+- **--bp**
 
   Column header containing the coordinate of the SNP. When this is provided, the coordinate the SNPs will be scrutinized between the base and target file. SNPs with mismatched information will be automatically excluded.
 
@@ -42,21 +43,21 @@
 
   Column header containing the chromosome information. When this is provided, the chromosome information of the SNPs will be scrutinized between the base and target file. SNPs with mismatched information will be automatically excluded.
 
-- **--index** 
+- **--index**
 
   If set, assume the base columns are INDEX instead of the name of the corresponding columns. Index should be 0-based (start counting from 0)
 
 - **--pvalue | -p**
 
-    Column header containing the p-value. The p-value information is required for performing clumping and this information must be provided under all circumstances. 
+    Column header containing the p-value. The p-value information is required for performing clumping and this information must be provided under all circumstances.
 
 - **--se**
 
-  Column header containing the standard error. Originally this was required for summary statistic - summary statistic PRS analysis, implemented under the gtx package. As we no longer support this function, the SE information is no longer required. 
+  Column header containing the standard error. Originally this was required for summary statistic - summary statistic PRS analysis, implemented under the gtx package. As we no longer support this function, the SE information is no longer required.
 
 - **--snp**
 
-  Column header containing the SNP ID. This is required as this is the only information available for us to match SNPs between the base and target file. 
+  Column header containing the SNP ID. This is required as this is the only information available for us to match SNPs between the base and target file.
 
 - **--stat**
 
@@ -73,40 +74,69 @@
 # Clumping Related Commands
 - **--clump-kb**
 
-  The distance for clumping in kb. Default is 250. 
+  The distance for clumping in kb. Default: 250.
 
-  *NOTE: Currently it is known that a large clump window (250000kb+) can sometimes lead to crashing due to insufficient memory. We have roughly estimated the minimum amount of memory required is at least 0.005 byte X number of samples ***in the genotype file***(disregarding filtering) X number of SNPs within clump region. If such memory is not provided, PRSice will terminate (most often with error code: Uncaught exception)*
+  *NOTE: Currently it is known that a large clump window (250000kb+) can sometimes lead to crashing due to insufficient memory. We have roughly estimated the minimum amount of memory required is at least 0.005 byte X number of samples * **in the genotype file** *(disregarding filtering) X number of SNPs within clump region. If such memory is not provided, PRSice will terminate (most often with error code: Uncaught exception)*
 
 - **--clump-r2**
-  
-  The R2 threshold for clumping. Default: 0.1\n
 
-    --clump-p               The p-value threshold use for clumping.\n
-                            Default: 1\n
-    --ld            | -L    LD reference file. Use for LD calculation. If not\n
-                            provided, will use the post-filtered target genotype\n
-                            for LD calculation. Support multiple chromosome input\n
-                            Please see --target for more information\n
-    --ld-keep               File containing the sample(s) to be extracted from\n
-                            the LD reference file. First column should be FID and\n
-                            the second column should be IID. If --ignore-fid is\n
-                            set, first column should be IID\n
-                            Mutually exclusive from --ld-remove\n
-    --ld-remove             File containing the sample(s) to be removed from\n
-                            the LD reference file. First column should be FID and\n
-                            the second column should be IID. If --ignore-fid is\n
-                            set, first column should be IID\n
-                            Mutually exclusive from --ld-keep\n
-    --ld-type               File type of the LD file. Support bed (binary plink)\n
-                            and bgen format. Default: bed\n
-    --no-clump              Avoid performing clumping\n
-    --proxy                 Proxy threshold for index SNP to be considered\n
-                            as part of the region represented by the clumped\n
-                            SNP(s). e.g. --proxy 0.8 means the index SNP will\n
-                            represent region of any clumped SNP(s) that has a\n
-                            R2>=0.8 even if the index SNP does not physically\n
-                            locate within the region\n
-\nCovariate:\n
+  The R2 threshold for clumping. Default: 0.1
+
+- **--clump-p**
+
+  The p-value threshold use for clumping. Default: 1.
+
+- **--ld | -L**
+
+    LD reference file. Use for estimation of LD during clumping. If not provided,
+    will use the post-filtered target genotype for LD calculation. Support multiple chromosome input.
+    Please see *--target* for more information. When you target sample is small (e.g. < 500) and
+    external panel is available (e.g. 1000 genome), you might want to use the external reference panel
+    to improve the LD estimation for clumping.
+
+- **--ld-keep**
+
+  File containing the sample(s) to be extracted from
+  the LD reference file. First column should be FID and
+  the second column should be IID. If *--ignore-fid* is
+  set, first column should be IID.
+  Mutually exclusive from *--ld-remove*. Has no effect if LD reference
+  panel is not provided
+
+- **--ld-remove**
+
+  File containing the sample(s) to be removed from
+  the LD reference file. First column should be FID and
+  the second column should be IID. If *--ignore-fid* is
+  set, first column should be IID.
+  Mutually exclusive from *--ld-keep*. Has no effect if LD reference
+  panel is not provided
+
+- **--ld-type**
+
+  File type of the LD file. Support bed (binary plink)
+  and bgen format. Default: bed. Note that if LD file
+  is of bgen format, the genotypes will be hard coded
+  based on the *--hard-thres* parameter to estimate
+  the LD.
+
+- **--no-clump**
+
+  When set, PRSice will not perform clumping. This is useful when you have
+  a pre-clumped list of SNPs and want PRSice to only perform the regression
+  analysis.
+
+- **--proxy**
+
+  Proxy threshold for index SNP to be considered
+  as part of the region represented by the clumped
+  SNP(s). e.g. --proxy 0.8 means the index SNP will
+  represent region of any clumped SNP(s) that has
+  R2>=0.8 even if the index SNP does not physically
+  locate within the region
+
+# Covariate Related Parameters
+
     --cov-file      | -C    Covariate file. First column should be FID and \n
                             the second column should be IID. If --ignore-fid\n
                             is set, first column should be IID\n
