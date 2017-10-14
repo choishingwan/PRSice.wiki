@@ -37,7 +37,7 @@ For Quick start use, please refer to [[this page| Running PRSice]]
 You can find a more detailed document explaining the input and output of PRSice in [[this page | Detailed Guide (PRSice)]]
 
 # Full command line options
-Alternatively, you can find all command line options of PRSice within [[this page | Command line options of PRSice]]
+You can find all command line options of PRSice in [[this page | Command line options of PRSice]]
 
 
 ## Citation
@@ -57,7 +57,7 @@ For more details on the authors, see:
 
 - [Dr Paul O'Reilly](http://www.pauloreilly.info/)
 
-PRSet is developed and test run by [Yunfeng Ruan](https://www.researchgate.net/profile/Yunfeng_Ruan2)
+[PRSet](PRSet) is developed and test run by [Yunfeng Ruan](https://www.researchgate.net/profile/Yunfeng_Ruan2)
 
 PRSice-2 and the new functionality coded by:
 

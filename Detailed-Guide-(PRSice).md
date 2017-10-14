@@ -5,7 +5,7 @@
        1. [PLINK Binary](#plink-binary)
        2. [BGEN](#bgen)
     3. [LD Reference](#ld-reference)
-2. [Outputs](#outputs)
+2. [Output of Results](#output-of-results)
    1. [Figures](#figures)
    2. [PRS Model Fit](#prs-model-fit)
    3. [Individual PRS](#scores-for-each-individual)
@@ -114,7 +114,7 @@ When an LD reference file is not provided and `--no-clump` was not specified, th
 will be used as the LD reference panel
 *Note: If the LD reference panel is in bgen format, then it will always be hard coded when estimating the LD*
 
-# Outputs
+# Output of Results
 ## Figures
 >Hereon, we will assume [Name] is the output prefix specified using `--output` and [date] is the date when the analysis was performed.
 
@@ -127,7 +127,6 @@ An example bar plot:
 If `--fastscore` is not specified, a high-resolution plot named [Name]\_HIGH-RES\_PLOT\_[date].png will be generated.
 This plot present the model fit of PRS calculated at all P-value thresholds.
 A green line connects points showing the model fit at the broad P-value thresholds used in the corresponding bar plot are also added.
-Finally, a red horizontal line is drawn to show the best threshold.
 An example high-resolution plot:
 [[https://github.com/choishingwan/PRSice/blob/beta_testing/img/HIGH-RES_PLOT.png|alt=prsice.highres.plot]]
 
