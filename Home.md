@@ -5,10 +5,11 @@ Some of the features include:
 1. High-resolution scoring (PRS calculated across a large number of P-value thresholds)
 2. Most predictive PRS identified 
 3. Genotyped (PLINK binary) and imputed (Oxford bgen v1.2) data input
-6. Incorporation of covariates
-7. Application across multiple target traits simultaneously 
-3. Results plotted in several formats (bar plots, high-res plots, quantile plots)
-8. Empirical P-values output (not subject to over-fitting
+4. Incorporation of covariates
+5. Application across multiple target traits simultaneously 
+6. Results plotted in several formats (bar plots, high-res plots, quantile plots)
+7. Empirical P-values output (not subject to over-fitting)
+8. PRSet: function for calculating PRS across pathways / gene sets (user list option)
 
 # Binary downloads
 | Operating System | Link |
@@ -45,12 +46,12 @@ For more details on the authors, see:
 
 PRSet is developed and test run by [Yunfeng Ruan](https://www.researchgate.net/profile/Yunfeng_Ruan2)
 
-The new version and functionality of PRSice is written by:
+PRSice-2 and the new functionality coded by:
 
 - [Dr Shing Wan Choi](https://choishingwan.github.io)
 
 
 ## Acknowledgement
 PRSice is a software package written in C++ (main) and R (plotting).
-The code is based extensively on the algorithm written in PLINK by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software).
+The code relies partially on that written in PLINK by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software).
 We also utilize the [Boost library](http://www.boost.org/) and [Eigen C++](eigen.tuxfamily.org).
