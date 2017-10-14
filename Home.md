@@ -33,7 +33,7 @@ You will need [R](https://www.r-project.org/) for plotting the graphs (compatibl
 ```bash
 Rscript PRSice.R --dir <directory> 
 ```
-*will install all required packages in \<directory\>. To install the packages in the current directory, use . in place of \<directory\>*
+*will install all required packages in \<directory\>. To install the packages in the current directory, use ***.*** in place of \<directory\>*
 
 ## Citation
 If you use PRSice, then please cite:
