@@ -76,7 +76,7 @@
 
   The distance for clumping in kb. Default: 250.
 
-  *NOTE: Currently it is known that a large clump window (250000kb+) can sometimes lead to crashing due to insufficient memory. We have roughly estimated the minimum amount of memory required is at least 0.005 byte X number of samples * **in the genotype file** *(disregarding filtering) X number of SNPs within clump region. If such memory is not provided, PRSice will terminate (most often with error code: Uncaught exception)*
+  *NOTE: Currently it is known that a large clump window (250000kb+) can sometimes lead to crashing due to insufficient memory. We have roughly estimated the minimum amount of memory required is at least 0.005 byte X number of samples* **in the genotype file** *(disregarding filtering) X number of SNPs within clump region. If such memory is not provided, PRSice will terminate (most often with error code: Uncaught exception)*
 
 - **--clump-r2**
 
