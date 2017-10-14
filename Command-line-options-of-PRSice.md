@@ -4,6 +4,9 @@
 3. [Base File Related Commands](#base-file-related-commands)
 4. [Clumping Related Commands](#clumping-related-commands)
 5. [Covariate Related Parameters](#covariate-related-parameters)
+6. [Plotting Related Parameters](#plotting-related-parameters)
+7. [PRSet Parameters](#prset-parameters)
+8. [Parameters Controlling P-value Thresholding](#parameters-controlling-p-value-thresholding)
 
 # General Usage
 `usage: Rscript PRSice.R [options] <-b base_file> <-t target_file> <--prsice prsice_location>`
@@ -11,22 +14,32 @@
 # PRSice Binary
 - **--prsice**
 
-  *--prsice* inform the location of the PRSice binary. You can also perform PRS using only the PRSice binary file (without the Rscript) with all non-plotting / R related parameters.
+  *--prsice* inform the location of the PRSice binary.
+  You can also perform PRS using only the PRSice binary file
+  (without the Rscript) with all non-plotting / R related parameters.
 
 # Base File Related Commands
 - **--base | -b**
 
-  Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype.
-  For PRSice to run, the base file must contain the effect allele (`--A1`), effect size estimates (`--stat`), p-value for association (`--pvalue`), and the snp id (`--snp`).
+  Base (i.e. GWAS) data must be provided as a whitespace delimited
+  file containing association analysis results for SNPs on the base
+  phenotype.
+  For PRSice to run, the base file must contain the effect allele
+  (`--A1`), effect size estimates (`--stat`), p-value for association
+   (`--pvalue`), and the snp id (`--snp`).
 
 - **--beta**
 
-  This flag is used to indicate if the test statistic is in the form of BETA. When not set, test statistic is assumed to be in the form of Odd Ratios
+  This flag is used to indicate if the test statistic is in the form
+  of BETA. When not set, test statistic is assumed to be in the form
+  of Odd Ratios
 
 - **--A1**
 
-  Column header containing allele 1. This is the *effective allele* and in most case are also the minor allele.
-  As this naming is not standardized, different study might have different meaning for A1 and A2.
+  Column header containing allele 1. This is the *effective allele* and
+  in most case are also the minor allele.
+  As this naming is not standardized, different study might have
+   different meaning for A1 and A2.
   Please make sure you have provided the correct column.
 
 - **--A2**
@@ -136,46 +149,94 @@
   locate within the region
 
 # Covariate Related Parameters
+- **--cov-file | -C**
 
-    --cov-file      | -C    Covariate file. First column should be FID and \n
-                            the second column should be IID. If --ignore-fid\n
-                            is set, first column should be IID\n
-    --cov-col       | -c    Header of covariates. If not provided, will use\n
-                            all variables in the covariate file. By adding\n
-                            @ in front of the string, any numbers within [\n
-                            and ] will be parsed. E.g. @PC[1-3] will be\n
-                            read as PC1,PC2,PC3. Discontinuous input are also\n
-                            supported: @cov[1.3-5] will be parsed as \n
-                            cov1,cov3,cov4,cov5\n
-\nDosage:\n
-    --hard-thres            Hard threshold for dosage data. Any call less than\n
-                            this will be treated as missing. Note that if dosage\n
-                            data, is used as a LD reference, it will always be\n
-                            hard coded to calculate the LD\n
-                            Default: 0.9\n
-    --hard                  Use hard coding instead of dosage for PRS construction.\n
-                            Default is to use dosage instead of hard coding\n
-\nPlotting:\n
-    --bar-col-high          Colour of the most predicting threshold\n
-                            Default: firebrick\n
-    --bar-col-lower         Colour of the poorest predicting threshold\n
-                            Default: dodgerblue\n
-    --bar-col-p             Change the colour of bar to p-value threshold\n
-                            instead of the association with phenotype\n
-    --bar-palatte           Colour palatte to be used for bar plotting when\n
-                            --bar_col_p is set. Default: YlOrRd\n
-    --multi-plot            Plot the top N phenotype / gene set in a\n
-                            summary plot\n
-    --plot                  When set, will only perform plotting.\n
-    --quantile      | -q    Number of quantiles to plot. No quantile plot\n
-                            will be generated when this is not provided.\n
-    --quant-extract | -e    File containing sample ID to be plot on a separated\n
-                            quantile e.g. extra quantile containing only \n
-                            schizophrenia samples. Must contain IID. Should\n
-                            contain FID if --ignore-fid isn't set.\n
-    --quant-ref             Reference quantile for quantile plot\n
-    --scatter-r2            y-axis of the high resolution scatter plot should be R2\n
-\nPRSet:\n
+  Location of the covariate file. First column should be FID and
+  the second column should be IID. If *--ignore-fid*
+  is set, first column should be IID
+
+- **--cov-col | -c**
+
+  Header of covariates. If not provided, will use
+  all variables in the covariate file. By adding
+  @ in front of the string, any numbers within [
+  and ] will be parsed. E.g. @PC[1-3] will be
+  read as PC1,PC2,PC3. Discontinuous input are also
+  supported: @cov[1.3-5] will be parsed as
+  cov1,cov3,cov4,cov5
+
+# Dosage Related Parameters
+- **--hard-thres**
+
+  Hard thresholding the dosage data. SNPs with be coded as
+  the genotype with probability higher than the threshold
+  specified here. If no such genotype is presented, the
+  SNP will be treated as missing. Note that if dosage
+  data, is used as a LD reference, it will always be
+  hard coded to calculate the LD
+  Default: 0.9
+
+- **--hard**
+
+  When set, will use hard thresholding instead of dosage for PRS construction.
+  Default is to use dosage.
+
+
+# Plotting Related Parameters
+> Note: These parameters, with the exception of *--bar-levels* is not recognized by
+the PRSice binary
+
+- **--bar-col-high**
+   Colour of the most predicting threshold. Default: firebrick
+
+- **-bar-col-lower**
+
+  Colour of the poorest predicting threshold. Default: dodgerblue
+
+- **-bar-col-p**
+
+  When set, will change the colour of bar to p-value threshold instead of the p-value from the association with phenotype
+
+- **--bar-levels**
+
+  Level of barchart to be plotted. Levels should be comma separated without space
+
+- **--bar-palatte**
+
+  Colour palatte to be used for bar plotting when *--bar_col_p* is set. Default: YlOrRd
+
+- **--multi-plot**
+
+  Plot the top N target phenotypes / gene sets in a summary plot
+
+
+- **--plot**
+
+  When set, will only perform plotting using existing PRSice result files.
+  Users will still need to provide all other parameters such that PRSice
+  can correctly locate the required input files for plotting.
+
+- **--quantile | -q**
+
+    Number of quantiles to plot. No quantile plot will be generated when this is not provided.
+
+- **--quant-extract | -e**
+
+  File containing sample ID to be plot on a separated
+  quantile e.g. extra quantile containing only
+  schizophrenia samples. Must contain IID. Should
+  contain FID if *--ignore-fid* isn't set.
+
+- **--quant-ref**
+
+  Reference quantile for quantile plot. Default is number of quantiles divided by 2
+
+- **--scatter-r2**
+
+  When set, will change the y-axis of the high resolution scatter plot to R2 instead
+
+# PRSet Parameters
+
     --bed           | -B    Bed file containing the selected regions.\n
                             Name of bed file will be used as the region\n
                             identifier. WARNING: Bed file is 0-based\n
@@ -185,11 +246,9 @@
                             when --msigdb is used\n
     --msigdb        | -m    MSIGDB file containing the pathway information.\n
                             Require the gtf file\n
+
+# Parameters Controlling P-value Thresholding
 \nPRSice:\n
-    --bar-levels            Level of barchart to be plotted. When --fastscore\n
-                            is set, PRSice will only calculate the PRS for \n
-                            threshold within the bar level. Levels should be\n
-                            comma separated without space\n
     --fastscore             Only calculate threshold stated in --bar-levels\n
     --full                  Include the full model in the analysis\n
     --interval      | -i    The step size of the threshold. Default: 0.00005\n
