@@ -1,15 +1,14 @@
-# PRSice: Polygenic Risk Score software
-PRSice (pronounced 'precise') is a software package for calculating, applying, evaluating and plotting the results of polygenic risk scores (PRS).
-Features includes
+# PRSice-2: Polygenic Risk Score software
+PRSice (pronounced 'precise') is a Polygenic Risk Score software for calculating, applying, evaluating and plotting the results of polygenic risk scores (PRS) analyses.
+Some of the features include:
 
-1. Calculate PRS under large number of P-value thresholds
-2. Identify best-fit PRS
-3. Illustrate results of PRS thresholds and best fit PRS
-4. Thin SNPs according to linkage disequilibrium and P-value ("clumping")
-5. Handle Genotyped (PLINK binary) and imputed (Oxford bgen v1.2) data
-6. Can incorporate covariates in calculation
-7. Can be applied across multiple traits / gene sets in a single run
-8. Calculate empirical p-value for the adjustment of multiple testing and overfitting
+1. High-resolution scoring (PRS calculated across a large number of P-value thresholds)
+2. Most predictive PRS identified 
+3. Genotyped (PLINK binary) and imputed (Oxford bgen v1.2) data input
+6. Incorporation of covariates
+7. Application across multiple target traits simultaneously 
+3. Results plotted in several formats (bar plots, high-res plots, quantile plots)
+8. Empirical P-values output (not subject to over-fitting
 
 # Binary downloads
 | Operating System | Link |
