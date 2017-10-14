@@ -6,7 +6,7 @@ Paper currently under-preparation
 1. [Important Note](#important-note)
 2. [Preparation](#preparation)
    1. [Input](#input)
-   2. [PRset Specific Input](#prset-specific-input)
+   2. [PRSet Specific Input](#prset-specific-input)
 3. [Running PRSet](#running-prset)
 
 # Important Note
@@ -16,7 +16,7 @@ will soon be implemented. Meanwhile, we recommend using [MAGMA](https://ctg.cncr
 to identify significant gene sets and use these gene sets as an input to PRSet.
 
 # Preparation
-PRset is mainly based on [[PRSice | Running PRSice]]. To perform PRSet,
+PRSet is mainly based on [[PRSice | Running PRSice]]. To perform PRSet,
 you will need the following inputs
 ## Input
 - PRSice.R file: A wrapper for the PRSice binary and for plotting
