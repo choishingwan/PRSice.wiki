@@ -1,5 +1,5 @@
-# Getting Started
-1. [[Getting Started | Home]]
+# Home
+1. [[Home | Home]]
 2. [[Change Log | Change Log]]
 
 # PRSice
