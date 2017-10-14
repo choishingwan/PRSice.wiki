@@ -22,18 +22,18 @@ Some of the features include:
 *Note: PRSice-2 does not currently support Windows (to appear soon).*
 
 # Quick Start
-For Quick start use, please refer to [[here | Running PRSice]]
+For Quick start use, please refer to [[this page| Running PRSice]]
 
 ## Other Requirements
 
-You will need [R](https://www.r-project.org/) for plotting the graphs. (We have tested on R 3.2.3+).
+You will need [R](https://www.r-project.org/) for plotting the graphs (compatible with R 3.2.3+).
 
 *NOTE: All required packages can be automatically downloaded by PRSice using the --dir <directory> option.*
 *For example*
 ```bash
 Rscript PRSice.R --dir <directory> 
 ```
-*will install all required packages in \<directory\>*
+*will install all required packages in \<directory\>. To install the packages in the current directory, use . in place of \<directory\>*
 
 ## Citation
 If you use PRSice, then please cite:
