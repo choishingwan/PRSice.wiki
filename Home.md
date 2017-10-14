@@ -66,5 +66,5 @@ PRSice-2 and the new functionality coded by:
 
 ## Acknowledgement
 PRSice is a software package written in C++ (main) and R (plotting).
-The code relies partially on that written in PLINK by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software).
+The code relies partially on that written in PLINK by [Shaun Purcell](http://research.mssm.edu/statgen/) and [Christopher Chang](https://www.cog-genomics.org/software). Management of BGEN file is based on BGEN lib written by [Gavin Band](https://bitbucket.org/gavinband/bgen).
 We also utilize the [Boost library](http://www.boost.org/) and [Eigen C++](eigen.tuxfamily.org).
