@@ -13,11 +13,11 @@ Some of the features include:
 9. PRSet: function for calculating PRS across pathways / gene sets (user list option)
 
 # Binary downloads
-| Operating System | Link |
-| -----------------|:----:|
-| Linux 64-bit | [download](https://github.com/choishingwan/PRSice/releases/download/2.0.12.beta/PRSice_linux) |
-| Linux 32-bit | download |
-| OS X 64-bit | download |
+| Operating System | Link | 
+| -----------------|:----:| 
+| Linux 64-bit | [v2.0.13.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.13.beta/PRSice_linux.zip) | 
+| Linux 32-bit | download | 
+| OS X 64-bit | download | 
 
 *Note: PRSice-2 does not currently support Windows (to appear soon).*
 
