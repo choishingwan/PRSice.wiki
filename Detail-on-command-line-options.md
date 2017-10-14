@@ -1,71 +1,86 @@
 # Contents
-1. [Essential Arguments](#essential-arguments)
-2. [Optional arguments](#optional-arguments)
-3. [Scoring options](#scoring-options)
-4. [File Headers](#file-Headers)
-5. [Clumping](#clumping)
-6. [Dosage](#dosage)
-8. [Plotting](#plotting)
-9. [Misc](#misc)
-<!---7. [PRSet](#prset)--->
-<!---8. [PRSlice](#prslice)--->
+1. [General Usage](#general-usage)
+2. [PRSice Binary](#prsice-binary)
+3. [Base File Related Commands](#base-file-related-commands)
+4. [Clumping Related Commands](#clumping-related-commands)
 
 # General Usage
 `usage: Rscript PRSice.R [options] <-b base_file> <-t target_file> <--prsice prsice_location>`
 
-# Required
-- **--prsice \<Location of the PRSice binary\>**
-  *--prsice* inform the location of the PRSice binary.
-- **--dir \<Directory to install packages\>**
-  By specifing a directory using *--dir*, PRSice can automatically install all the required packages.
-  Alternatively, you can install those packages manually. The required packages are:
-  - *ggplot2* : for plotting
-  - *data.table* : to increase speed of reading in files
-  - *optparse* : for command line parsing
+# PRSice Binary 
+- **--prsice**
 
-\nRequired:\n
-    --prsice                Location of the PRSice binary\n
-    --dir                   Location to install ggplot. Only require if ggplot\n
-                            is not installed\n
-\nBase File:\n
-    --base          | -b    Base association file\n
-    --beta                  Whether the test statistic is in the form of \n
-                            BETA or OR. If set, test statistic is assume\n
-                            to be in the form of BETA.\n
-    --A1                    Column header containing the reference allele\n
-                            Default: A1\n
-    --A2                    Column header containing the alternative allele\n
-                            Default: A2\n
-    --bp                    Column header containing the SNP coordinate\n
-                            Default: BP\n
-    --chr                   Column header containing the chromosome\n
-                            Default: CHR\n
-    --index                 If set, assume the INDEX instead of NAME of\n
-                            the corresponding columns are provided. Index\n
-                            should be 0-based (start counting from 0)\n
-    --pvalue        | -p    Column header containing the p-value\n
-                            Default: P\n
-    --se                    Column header containing the standard error\n
-                            Default: SE\n
-    --snp                   Column header containing the SNP ID\n
-                            Default: SNP\n
-    --stat                  Column header containing the summary statistic\n
-                            If --beta is set, default as BETA. Otherwise,\n
-                            try and search for OR or BETA from the header\n
-                            of the base file\n
-    --info-base             Base INFO score filtering. Format should be\n
-                            <Column name>,<Threshold>. SNPs with info\n
-                            score less than <Threshold> will be ignored\n
-                            Column name default: INFO\n
-                            Threshold default: 0.9\n
-    --maf-base              Base MAF filtering. Format should be\n
-                            <Column name>,<Threshold>. SNPs with maf
-                            less than <Threshold> will be ignored\n
-\nClumping:\n
-    --clump-kb              The distance for clumping in kb\n
-                            Default: 250\n
-    --clump-r2              The R2 threshold for clumping\n
-                            Default: 0.1\n
+  *--prsice* inform the location of the PRSice binary. You can also perform PRS using only the PRSice binary file (without the Rscript) with all non-plotting / R related parameters.
+
+# Base File Related Commands
+- **--base | -b**
+
+  Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype.
+  For PRSice to run, the base file must contain the effect allele (`--A1`), effect size estimates (`--stat`), p-value for association (`--pvalue`), and the snp id (`--snp`).
+
+- **--beta**
+  
+  This flag is used to indicate if the test statistic is in the form of BETA. When not set, test statistic is assumed to be in the form of Odd Ratios
+
+- **--A1**
+ 
+  Column header containing allele 1. This is the *effective allele* and in most case are also the minor allele.
+  As this naming is not standardized, different study might have different meaning for A1 and A2. 
+  Please make sure you have provided the correct column.
+
+- **--A2**
+ 
+  Column header containing allele 2. This is the *reference allele* and in most case are also the major allele.
+  As this naming is not standardized, different study might have different meaning for A1 and A2. 
+  Please make sure you have provided the correct column.
+
+- **--bp** 
+
+  Column header containing the coordinate of the SNP. When this is provided, the coordinate the SNPs will be scrutinized between the base and target file. SNPs with mismatched information will be automatically excluded.
+
+- **--chr**
+
+  Column header containing the chromosome information. When this is provided, the chromosome information of the SNPs will be scrutinized between the base and target file. SNPs with mismatched information will be automatically excluded.
+
+- **--index** 
+
+  If set, assume the base columns are INDEX instead of the name of the corresponding columns. Index should be 0-based (start counting from 0)
+
+- **--pvalue | -p**
+
+    Column header containing the p-value. The p-value information is required for performing clumping and this information must be provided under all circumstances. 
+
+- **--se**
+
+  Column header containing the standard error. Originally this was required for summary statistic - summary statistic PRS analysis, implemented under the gtx package. As we no longer support this function, the SE information is no longer required. 
+
+- **--snp**
+
+  Column header containing the SNP ID. This is required as this is the only information available for us to match SNPs between the base and target file. 
+
+- **--stat**
+
+  Column header containing the summary statistic. If *--beta* is set, default as BETA. Otherwise, try and search for OR or BETA from the header of the base file. The summary statistic is required for the construction of PRS.
+
+- **--info-base**
+
+  Enable the INFO score filtering within the base file. Format should be \<Column name\>,\<Threshold\>. SNPs with info score less than \<Threshold\> will be ignored. It is useful to perform INFO score filtering to remove SNPs with low imputation confidence score. Therefore it is advice to perform INFO score filtering when the INFO information is provided.
+
+- **--maf-base**
+
+  Enable MAF filtering within the base file. Format should be \<Column name\>,\<Threshold\>. SNPs with MAF less than \<Threshold\> will be ignored.
+
+# Clumping Related Commands
+- **--clump-kb**
+
+  The distance for clumping in kb. Default is 250. 
+
+  *NOTE: Currently it is known that a large clump window (250000kb+) can sometimes lead to crashing due to insufficient memory. We have roughly estimated the minimum amount of memory required is at least 0.005 byte X number of samples ***in the genotype file***(disregarding filtering) X number of SNPs within clump region. If such memory is not provided, PRSice will terminate (most often with error code: Uncaught exception)*
+
+- **--clump-r2**
+  
+  The R2 threshold for clumping. Default: 0.1\n
+
     --clump-p               The p-value threshold use for clumping.\n
                             Default: 1\n
     --ld            | -L    LD reference file. Use for LD calculation. If not\n
@@ -459,6 +474,15 @@
 - **--thread**
 
   Number of thread use
+
+- **--dir \<Directory to install packages\>**
+
+  By specifing a directory using *--dir*, PRSice can automatically install all the required packages.
+  Alternatively, you can install those packages manually. The required packages are:
+  - *ggplot2* : for plotting
+  - *data.table* : to increase speed of reading in files
+  - *optparse* : for command line parsing
+
 
 - **--perm**
 
