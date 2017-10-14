@@ -5,11 +5,12 @@ Some of the features include:
 1. High-resolution scoring (PRS calculated across a large number of P-value thresholds)
 2. Most predictive PRS identified 
 3. Genotyped (PLINK binary) and imputed (Oxford bgen v1.2) data input
-4. Incorporation of covariates
-5. Application across multiple target traits simultaneously 
-6. Results plotted in several formats (bar plots, high-res plots, quantile plots)
-7. Empirical P-values output (not subject to over-fitting)
-8. PRSet: function for calculating PRS across pathways / gene sets (user list option)
+4. Biobank-scale data can be analysed within hours
+5. Incorporation of covariates
+6. Application across multiple target traits simultaneously 
+7. Results plotted in several formats (bar plots, high-res plots, quantile plots)
+8. Empirical P-values output (not subject to over-fitting)
+9. PRSet: function for calculating PRS across pathways / gene sets (user list option)
 
 # Binary downloads
 | Operating System | Link |
