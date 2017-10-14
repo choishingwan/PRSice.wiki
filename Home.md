@@ -34,7 +34,7 @@ You will need [R](https://www.r-project.org/) for plotting the graphs (compatibl
 For Quick start use, please refer to [[this page| Running PRSice]]
 
 # Detailed Guide
-You can find a more detailed document explaining the input and output of PRSice in [[this page | Detailed Guide]]
+You can find a more detailed document explaining the input and output of PRSice in [[this page | Detailed Guide (PRSice)]]
 
 # Full command line options
 Alternatively, you can find all command line options of PRSice within [[this page | Command line options of PRSice]]
