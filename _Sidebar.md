@@ -8,7 +8,8 @@
 3. [[All Command line options |Command line options of PRSice]]
 
 # PRSet
-1. [[Quick Start | PRSet]]
+1. [[Quick Start | Running PRSet]]
+2. [[Detailed Guide | Detailed guide (PRSet) ]]
 2. [[All Command line options |Command line options of PRSice]]
 
 # Step by Step, PRS
