@@ -257,8 +257,8 @@ the PRSice binary
 
 - **--msigdb | -m**
 
-  MSIGDB file containing the pathway information. When specified, you must also provide
-  the GTF file. The MSIGDB file format a simple tab/space delimited text file
+  MSigDB file containing the pathway information. When specified, you must also provide
+  the GTF file. The MSigDB file format a simple tab/space delimited text file
   where each line correspond to a single gene set following by Gene IDs:
 
   <pre>
@@ -266,7 +266,7 @@ the PRSice binary
   [Set B] [Gene 1] [Gene 2] ...
   </pre>
 
-  You can download some curated MSIGDB files from [here](http://software.broadinstitute.org/gsea/msigdb/) after registration in [here](http://software.broadinstitute.org/gsea/login.jsp;jsessionid=EEFB5FCE8B9B285B2F789B46B388A647#msigdb)
+  You can download some curated MSigDB files from [here](http://software.broadinstitute.org/gsea/msigdb/) after registration in [here](http://software.broadinstitute.org/gsea/login.jsp;jsessionid=EEFB5FCE8B9B285B2F789B46B388A647#msigdb)
 
 # Parameters Controlling P-value Thresholding
 - **--fastscore**

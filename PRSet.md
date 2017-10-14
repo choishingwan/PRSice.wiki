@@ -1,23 +1,43 @@
 A new feature of PRSice is the ability to perform set base/pathway based analysis. This new feature is called PRSet.
 
 Paper currently under-preparation
-# This Pate is currently under construction. Should be updated within the next two days
 
 # Contents
-1. [Too Long Don't Read](#tl;dr)
-  1. [With MSigDB data](#with-msigdb-data)
-  2. [With Bed files](#with-bed-files)
-2. [Input Data](#input-data)
-  1. [MSigDB](#msigdb)
-  2. [Gene GTF](#gene-gtf)
-  3. [Bed Files](#bed-file)
-3. [Output Data](#output-data)
-4. [Options](#options)
+1. [Important Note](#important-note)
+2. [Preparation](#preparation)
+   1. [Input](#input)
+   2. [PRset Specific Input](#prset-specific-input)
+3. [Running PRSet](#running-prset)
 
-# Tl;DR
-For the impatience
+# Important Note
+This feature is currently under active development. Most notably, the current
+statistical testing is only a simple regression. A better statistic method
+will soon be implemented. Meanwhile, we recommend using [MAGMA](https://ctg.cncr.nl/software/magma)
+to identify significant gene sets and use these gene sets as an input to PRSet.
+
+# Preparation
+PRset is mainly based on [[PRSice | Running PRSice]]. To perform PRSet,
+you will need the following inputs
+## Input
+- PRSice.R file: A wrapper for the PRSice binary and for plotting
+- PRSice binary file: Perform all analysis except plotting
+- Base data set: GWAS summary results, which the PRS is based on
+- Target data set: Raw genotype data of "target phenotype". Can be in the form of  [PLINK binary](https://www.cog-genomics.org/plink2/formats#bed) or [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/)
+## PRSet Specific Input
+- Bed file(s): Bed file(s) containing region of genes within a gene set; or
+- MSigDB file: File containing name of each gene sets and the ID of genes within the
+gene set on each individual line. If MSigDB is provided, GTF file is required.
+- GTF file: A file contain the genome boundary of each individual gene
+
+*Note: Currently, it is recommended to perform MAGMA to identify significant
+gene sets and use those as an input of PRSet*
+
+# Running PRSet
+In most case, you can simply run PRSice using the following command, assuming your
+PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
+
 ## With MSigDB data
-Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working in ($HOME)/PRSice, with the msigdb file (set.txt) downloaded from [here](http://software.broadinstitute.org/gsea/msigdb/) and a gene gtf file (gene.gtf) from [Ensemble](http://www.ensembl.org/index.html)
+Assuming you have [downloaded](http://software.broadinstitute.org/gsea/msigdb/) a MSigDB file (set.txt) and a gene gtf file (gene.gtf) from [Ensemble](http://www.ensembl.org/index.html), then you can run PRSet with the following command
 
 <pre>
 Rscript PRSice.R --dir . \
@@ -29,11 +49,13 @@ Rscript PRSice.R --dir . \
 --full \
 <b>--gtf gene.gtf </b> \
 <b>--msigdb set.txt</b> \
---fastscore
+<b>--multi-plot 10</b>
 </pre>
 
+This will perform PRSet analysis and generate the multi-set plot with the top 10 gene sets
+
 ## With Bed Files
-Assume your PRSice binary is located in ($HOME)/PRSice/bin/ and you are working in ($HOME)/PRSice, with bed files A.bed and B.bed
+Alternatively, if you have a list of bed files e.g. A.bed,B.bed as an input, you can run PRSet as
 
 <pre>
 Rscript PRSice.R --dir . \
@@ -44,73 +66,7 @@ Rscript PRSice.R --dir . \
 --thread 1 \
 --full \
 <b>--bed A.bed,B.bed</b> \
---fastscore
+<b>--multi-plot 10</b>
 </pre>
 
-
-# Input Data
-## MSigDB
-One simple way to obtain gene sets or pathway is through the [MSigDB](http://software.broadinstitute.org/gsea/msigdb/).
-After registration in [here](http://software.broadinstitute.org/gsea/login.jsp;jsessionid=EEFB5FCE8B9B285B2F789B46B388A647#msigdb), you can download different gene sets curated by the Broad Institute.
-Alternatively, you can also provide your own gene sets in the msigdb format.
-
-The msigdb format is simply a tab/space delimited text file where each line correspond to a single gene set following by Gene IDs:
-
-<pre>
-[Set A] [Gene 1] [Gene 2] ...
-[Set B] [Gene 1] [Gene 2] ...
-</pre>
-
-Sometimes, the msigdb file might store the URL for the gene set on the second column which users can safely ignore.
-
-e.g. Input like this are also ok
-<pre>
-[Set A] [url for set A] [Gene 1] [Gene 2] ...
-</pre>
-
-However, the main problem with MSigDB input is that they only provide the gene id. Therefore it is difficult to tell whether a SNPs fall within the gene set. Thus, when using the MSigDB file, a gtf file is required which will inform PRSice whether if the SNP fall within the gene region.
-
-## Gene GTF
-For PRSice to know whether a SNP fall within a Gene, we need coordinates of the genes.
-PRSice accept the genetic coordinates in the GTF format.
-You can download the gtf file for Human [here](ftp://ftp.ensembl.org/pub/release-86/gtf/homo_sapiens) (GRCh38.p7).
-
-PRSice will look for any regions with feature **exon**, **gene**, **protein_coding** or **CDS** (*case sensitive*) and any regions without these features will be ignored.
-Alternatively, you can specify the features using the **--feature** command.
-If you are using the gtf file from Ensembl, then most likely your gtf file will be of the correct format.
-
-> NOTE: For those who are unfamiliar, different version of the genome might differ slightly in their coordinates. Therefore it is vital to ensure all the files are originated from the same genome build
-
-## Bed Files
-Finally, it is also possible to provide a bed file. A bed file must contain a minimum of 3 columns:
-
-1. **chrom** - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
-2. **chromStart** - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
-3. **chromEnd** - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99.
-
-PRSice will read in any number of bed files (separated only by comma) and use the file names as the name of the gene set.
-
->NOTE: An annoying feature of bed file is that it starts with 0 whereas for example, the plink formats starts the coordinates at 1. So do remember to -1 from the region start when you build your own bed file from scratch.
-
-# Output Data
-PRSet will output the basic [PRSice | Running PRSice]] output for the base set, which is a set that contain all the SNPs.
-In addition, a file call [Name].[Set Name].prset will be provided. Which should provide the best PRS model fit information for each set.
-
-The file should contain six fields:
-
-1. Region - The name of the set
-2. Threshold - The best threshold for this set
-3. R2 - The R2 for the set at the best threshold
-4. Coefficient - The coefficient for the set at the best threshold
-5. P - The p-value of the model
-6. Num_SNP - Number of SNPs included in the model
-
-# Options
-## Proxy PRSet
->WARNING: This function is completely untested
-
-One complication in PRSet is the definition of whether a SNP is within a region or not.
-The default option of PRSet is to only include SNPs that are physically within the target region.
-However, it is also likely for SNPs outside the region to influence functions of the set.
-Therefore we provide the **--proxy** option. Essentially, this provide a soft cutoff as to whether a SNP belongs to the region.
-For example, when user define **--proxy 0.8**, if LD between SNP A and SNP B is more than 0.8, then SNP A will be considered to be within the same regions as SNP B and vice versa.
+*Note: You can use both bed and GTF+MSigDB input together*
