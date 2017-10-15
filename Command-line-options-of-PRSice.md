@@ -219,6 +219,14 @@ the PRSice binary
   Users will still need to provide all other parameters such that PRSice
   can correctly locate the required input files for plotting.
 
+- **--plot-set**
+
+  The default behaviour of PRSet is to plot the bar-chart, high-resolution plot and
+  quantile plot of the "Base" gene set, which consider
+  all SNPs within the genome. By using the *--plot-set* option, you can plot the
+  specific set of interest.
+
+
 - **--quantile | -q**
 
     Number of quantiles to plot. No quantile plot will be generated when this is not provided.

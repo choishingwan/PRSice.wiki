@@ -5,11 +5,12 @@
     3. [Bed files](#bed-files)
 2. [P-value Threshold and Proxy Clumping](#p-value-threshold-and-proxy-clumping)
 3. [Outputs](#outputs)
-   1. [Figures](#figures)
-   2. [PRS Model Fit](#prs-model-fit)
-   3. [Individual PRS](#scores-for-each-individual)
-   4. [Summary Information](#summary-information)
-   5. [Log File](#log-file)
+   1. [PRS Model Fit](#prs-model-fit)
+   2. [Individual PRS](#scores-for-each-individual)
+   3. [Summary Information](#summary-information)
+   4. [Multi-Set Plot](#multi-set-plot)
+   5. [Other Figures](#other-figures)
+   4. [Log File](#log-file)
 
 # Input Data
 ## MSigDB
@@ -58,19 +59,6 @@ PRSet will read in any number of bed files (comma separated) and use the file na
 
 # P-value Threshold and Proxy Clumping
 
-# Output Data
-PRSet will output the basic [PRSice | Running PRSice]] output for the base set, which is a set that contain all the SNPs.
-In addition, a file call [Name].[Set Name].prset will be provided. Which should provide the best PRS model fit information for each set.
-
-The file should contain six fields:
-
-1. Region - The name of the set
-2. Threshold - The best threshold for this set
-3. R2 - The R2 for the set at the best threshold
-4. Coefficient - The coefficient for the set at the best threshold
-5. P - The p-value of the model
-6. Num_SNP - Number of SNPs included in the model
-
 # Options
 ## Proxy PRSet
 >WARNING: This function is completely untested
@@ -80,3 +68,68 @@ The default option of PRSet is to only include SNPs that are physically within t
 However, it is also likely for SNPs outside the region to influence functions of the set.
 Therefore we provide the **--proxy** option. Essentially, this provide a soft cutoff as to whether a SNP belongs to the region.
 For example, when user define **--proxy 0.8**, if LD between SNP A and SNP B is more than 0.8, then SNP A will be considered to be within the same regions as SNP B and vice versa.
+
+# Output Data
+
+## PRS model-fit
+A file containing the PRS model fit across thresholds is named [Name].[Set].prsice, where [Name] is the
+output prefix name as specified by *--out* and [Set] is the name of the gene set; this is stored as
+
+Threshold, R2, P-value, Coefficient, and Number of SNPs at this threshold
+
+## Scores for each individual
+A file containing PRS for each individual at the best-fit PRS named
+
+[Name].[Set].best is provide.
+This file has the format of:
+
+FID,IID,PRS at best threshold, Has Phenotype
+
+Where the has phenotype column indicate whether the sample contain all the required phenotype for PRSice
+analysis (e.g. Samples with missing phenotype/covariate will not be included in the regression. These samples
+  will be indicated as "No" under the has phenotype column)
+
+If `--all` option is used, a file named
+
+[Name].[Set].all.score is also generated
+
+
+Please note, if `--all` options is used, the PRS for each individual at all threshold will be given.
+In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
+This is especially true when large number of gene sets were provided.
+
+*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here | Detail on command line options]].*
+
+
+## Summary Information
+Information of the best model fit of each phenotype and gene set is stored in [Name].summary.
+The summary file contain the following fields:
+
+1. **Phenotype** - Name of Phenotype
+2. **Set** - Name of Gene Set
+3. **Threshold** - Best P-value Threshold
+4. **PRS.R2** - Variance explained by the PRS. If prevalence is provided, this will be adjusted for ascertainment
+5. **Full.R2** - Variance explained by the full model (including the covariates). If prevalence is provided, this will be adjusted for ascertainment
+6. **Null.R2** - Variance explained by the covariates. If prevalence is provided, this will be adjusted for ascertainment
+7. **Prevalence** - Population prevalence as indicated by the user. "-" if not provided.
+8. **Coefficient** - Regression coefficient of the model. Can provide insight of the direction of effect.
+9. **P** - P value of the model fit
+10. **Num_SNP** - Number of SNPs included in the model
+11. **Empirical-P** - Only provided if permutation is performed. This is the empirical p-value and should account for multiple testing and over-fitting
+
+## Multi-Set Plot
+When the *--multi-plot \<N\>* option is set, the results of the top *N* gene sets will be plotted.
+An example of the multi-set plot is:
+
+[[https://github.com/choishingwan/PRSice/blob/beta_testing/img/MULTISET_BARPLOT.png|alt=prset.multi-set.plot]]
+
+## Other Figures
+The default behaviour of PRSet is to only plot the High-resolution plot, bar-plot and the quantile plot
+for the "Base" data. You can change this behaviour by using the *--plot-set* option.
+
+## Log File
+We value reproducible research. Therefore we try our best to make replicating PRSice run easier.
+For every PRSice run, a log file named [Name].log is generated which contain the all the commands
+used for the analysis and information regarding filtering, field selected etc.
+
+This also allow users to quickly identify problems in the input dataset.
