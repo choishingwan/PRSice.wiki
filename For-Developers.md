@@ -33,6 +33,7 @@ For people using Linux, the easiest way to use PRSice will be to download the bi
 
 ## Building
 You only need to build the c++ binary file
+
 ###Unix/Linux/Mac
 If you have **cmake** version 3.1 or higher:
 ```bash
@@ -46,14 +47,26 @@ make
 ```
 And the binary will be located under *PRSice/bin/*
 
-If you don't have **cmake**, you can run (with some amendment to the Makefile)
+If you don't have **cmake**, you can run
+
+## Mac
 ```bash
 git clone https://github.com/choishingwan/PRSice.git
 git checkout beta_testing
 cd PRSice
-make
+g++ -Wall -Wno-c++11-narrowing -lz  -std=c++11 -I inc/ -isystem lib/ -pthread src*.c* -o PRSice
 ```
 and the binary will be located under *PRSice/*
+
+## Linux
+```bash
+git clone https://github.com/choishingwan/PRSice.git
+git checkout beta_testing
+cd PRSice
+g++ -Wall -std=c++11 -lz -I inc/ -isystem lib/ -pthread src*.c* -o PRSice
+```
+
+> Note: Because of the inclusion of bgen_lib, we also need the zlib installed, which is linked to our program using -lz. It should come with most Linux distribution and mac. If not, you can install it from [here](https://zlib.net/)
 
 ### Windows
 Currently not supported
