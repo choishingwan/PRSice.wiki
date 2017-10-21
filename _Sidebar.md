@@ -1,6 +1,6 @@
 # Home
 1. [[Home | Home]]
-2. [[Change Log | Change Log]]
+2. [[Change Log (Update in progress) | Change Log]]
 
 # PRSice
 1. [[Quick Start | Running PRSice]]
@@ -12,9 +12,9 @@
 2. [[Detailed Guide | Detailed guide (PRSet) ]]
 2. [[All Command line options |Command line options of PRSice]]
 
-# Step by Step, PRS
+# Step by Step, PRS (Update in progress)
 1. [[Step by Step Tutorial | Step by Step Tutorial]]
 
-# Developers
+# Developers (Update in progress)
 1. [[For Developers | For Developers]]
 
