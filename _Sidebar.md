@@ -1,6 +1,6 @@
 # Home
 1. [[Home | Home]]
-2. [[Change Log (Update in progress) | Change Log]]
+2. [[Change Log | Change Log]]
 
 # PRSice
 1. [[Quick Start | Running PRSice]]
