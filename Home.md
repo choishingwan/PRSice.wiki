@@ -15,9 +15,9 @@ Some of the features include:
 # Binary downloads
 | Operating System | Link |
 | -----------------|:----:|
-| Linux 64-bit | [v2.0.13.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.13.beta/PRSice_linux.zip) |
+| Linux 64-bit | [v2.0.13.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.13.beta/PRSice_linux.bugfix.zip) |
 | Linux 32-bit | download |
-| OS X 64-bit | download |
+| OS X 64-bit | [v2.0.13.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.13.beta/PRSice_mac.bugfix.zip) |
 
 *Note: PRSice-2 does not currently support Windows (to appear soon).*
 *Note: PRSice-2 is currently under open beta*
