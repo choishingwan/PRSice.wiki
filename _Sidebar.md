@@ -15,6 +15,6 @@
 # Step by Step, PRS (Update in progress)
 1. [[Step by Step Tutorial | Step by Step Tutorial]]
 
-# Developers (Update in progress)
+# Developers
 1. [[For Developers | For Developers]]
 
