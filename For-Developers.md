@@ -29,7 +29,7 @@ For plotting, you will require
 *NOTE: If you provide the --dir <directory> option, the Rscript will try to install the required packages in <director> automatically, providing that you've got the internet access*
 
 ## Getting Binaries
-For people using Linux, the easiest way to use PRSice will be to download the binary file from [here](https://github.com/choishingwan/PRSice/releases/)
+The easiest way to use PRSice will be to download the binary file from [here](https://github.com/choishingwan/PRSice/releases/)
 
 ## Building
 You only need to build the c++ binary file
