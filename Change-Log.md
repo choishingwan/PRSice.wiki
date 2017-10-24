@@ -55,6 +55,7 @@ done
 # Update Log
 ## 24/10/2017
 * Continue update of the WIKI
+* Deleted all release before v2.0.12.beta as they are buggy
 * v2.0.14.beta should be coming
   - will include support for multiple different genetic model
   - Hopefully also include support for adjusted PRS when *--no-regress* and *--cov-file* are used (by regressing out the covariates from the PRS)
