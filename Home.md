@@ -25,8 +25,6 @@ Some of the features include:
 ## Other Requirements
 
 1. [R](https://www.r-project.org/) for plotting the graphs (compatible with R 3.2.3+).
-2. **make** for installing the R packages (it should come with most system).
-3. **GCC version 4.8.1+** for c++11 compilation, which is required for installing *ggplot*
 
 *NOTE: All required packages can be automatically downloaded by PRSice using the --dir <directory> option.*
 *For example*
