@@ -29,7 +29,8 @@ Some of the features include:
 *NOTE: All required packages can be automatically downloaded by PRSice using the --dir <directory> option.*
 *For example*
 `Rscript PRSice.R --dir <directory>`
-*will install all required packages in \<directory\>. To install the packages in the current directory, use ***.*** in place of \<directory\>*
+*will install all required packages in \<directory\>. To install the packages in the current directory, use ***.*** in place of \<directory\>.*
+*If the required packages are not available, we will automatically fall back to use the base packages, which should come together with R*
 
 # Quick Start
 For Quick start use, please refer to [[this page| Running PRSice]]
