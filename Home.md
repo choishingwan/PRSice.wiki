@@ -12,7 +12,7 @@ Some of the features include:
 8. Empirical P-values output (not subject to over-fitting)
 9. PRSet: function for calculating PRS across pathways / gene sets (user list option)
 
-# Binary downloads
+# Binary downloads [![Build Status](https://travis-ci.org/choishingwan/PRSice.svg?branch=beta_testing)](https://travis-ci.org/choishingwan/PRSice)
 | Operating System | Link |
 | -----------------|:----:|
 | Linux 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_linux.zip) |
