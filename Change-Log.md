@@ -53,6 +53,21 @@ done
 6. Did not implement the *mend.score* feature
 
 # Update Log
+## 27/10/2017
+* Released v2.0.14.beta
+* Now include support for multiple different genetic model
+* Clean most unused function from PRSice - should be easier to compile
+* Can now run even if user cannot install *ggplot2* and *data.table*
+  * will use base functions
+* Did not manage to implement support for *--no-regress* + *--cov-file*
+* Milestone for official release:
+  - Support of sex chromosomes
+  - PRSlice
+  - Target file filtering (allow different order of operation?)
+    - Definitely won't include anything that requires pruning (e.g. relatedness check)
+  - Support for *--no-regress* + *--cov-file*
+    - What's with the popularity of *--no-regress*???
+
 ## 24/10/2017
 * Continue update of the WIKI
 * Deleted all release before v2.0.12.beta as they are buggy
