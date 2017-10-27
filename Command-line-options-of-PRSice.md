@@ -421,6 +421,17 @@ the PRSice binary
   regression instead of linear regression. This
   will substantially slow down PRSice
 
+- **--model**
+
+  Genetic model use for regression. The genetic
+  encoding is based on the base data where the
+  encoding represent number of the effective allele
+  Available models include: 
+    * add - Additive model, code as 0/1/2 (default)
+    * dom - Dominant model, code as 0/1/1
+    * rec - Recessive model, code as 0/0/1
+    * het - Heterozygous only model, code as 0/1/0
+
 - **--keep-ambig**
 
   Ambiguous SNPs (e.g. A/T, C/G) are automatically discard by PRSice.
