@@ -4,6 +4,7 @@
 3. [Base File Related Commands](#base-file-related-commands)
 4. [Clumping Related Commands](#clumping-related-commands)
 5. [Covariate Related Parameters](#covariate-related-parameters)
+6. [Dosage Related Parameters](#dosage-related-paramters)
 6. [Plotting Related Parameters](#plotting-related-parameters)
 7. [PRSet Parameters](#prset-parameters)
 8. [Parameters Controlling P-value Thresholding](#parameters-controlling-p-value-thresholding)
