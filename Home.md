@@ -22,9 +22,9 @@ Some of the features include:
 *Note: PRSice-2 does not currently support Windows (to appear soon).*
 *Note: PRSice-2 is currently under open beta*
 
-## Other Requirements
+## R Packages Requirements
 
-1. [R](https://www.r-project.org/) for plotting the graphs (compatible with R 3.2.3+).
+To plot graphs, PRSice requires [R](https://www.r-project.org/) (*version 3.2.3+) installed.
 
 *NOTE: All required packages can be automatically downloaded by PRSice using the --dir <directory> option.*
 *For example*
