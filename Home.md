@@ -35,6 +35,8 @@ To plot graphs, PRSice requires [R](https://www.r-project.org/) (*version 3.2.3+
 # Quick Start
 For Quick start use, please refer to [[this page| Running PRSice]]
 
+You can also simply call the PRSice binary without any parameter to or with **--h** to view all available parameters
+
 # Detailed Guide
 You can find a more detailed document explaining the input and output of PRSice in [[this page | Detailed Guide (PRSice)]]
 
