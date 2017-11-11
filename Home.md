@@ -15,9 +15,9 @@ Some of the features include:
 # Binary downloads [![Build Status](https://travis-ci.org/choishingwan/PRSice.svg?branch=beta_testing)](https://travis-ci.org/choishingwan/PRSice)
 | Operating System | Link |
 | -----------------|:----:|
-| Linux 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_linux.bugfix.20171109.zip) |
+| Linux 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_linux.bugfix.20171111.zip) |
 | Linux 32-bit | download |
-| OS X 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_mac.bugfix.20171109.zip) |
+| OS X 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_mac.bugfix.20171111.zip) |
 
 *Note: PRSice-2 does not currently support Windows (to appear soon).*
 *Note: PRSice-2 is currently under open beta*
