@@ -98,7 +98,7 @@ Please note, if `--all` options is used, the PRS for each individual at all thre
 In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
 This is especially true when large number of gene sets were provided.
 
-*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here | Detail on command line options]].*
+*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here | Command line options of PRSice]].*
 
 
 ## Summary Information
