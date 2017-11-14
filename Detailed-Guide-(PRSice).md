@@ -160,7 +160,7 @@ If `--all` option is used, a file named
 Please note, if `--all` options is used, the PRS for each individual at all threshold will be given.
 In the event where the target sample size is large and a lot of threshold are tested, this file can be large.
 
-*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here | Detail on command line options]].*
+*Note: PRSice also supports multiple phenotypes for target data. For more details on the options used to implement this, see [[here | Command line options of PRSice]].*
 
 ## Summary Information
 Information of the best model fit of each phenotype and gene set is stored in [Name].summary.
