@@ -9,7 +9,7 @@
 To perform PRSice, you will need
 ## Input
 - PRSice.R file: A wrapper for the PRSice binary and for plotting
-- PRSice binary file: Perform all analysis except plotting
+- PRSice executable file: Perform all analysis except plotting
 - Base data set: GWAS summary results, which the PRS is based on
 - Target data set: Raw genotype data of "target phenotype". Can be in the form of  [PLINK binary](https://www.cog-genomics.org/plink2/formats#bed) or [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/)
 
@@ -26,13 +26,13 @@ the samples and SNPs
 
 # Running PRSice
 In most case, you can simply run PRSice using the following command, assuming your
-PRSice binary is located in `($HOME)/PRSice/bin/` and you are working in `($HOME)/PRSice`
+PRSice executable is located in `($HOME)/PRSice/` and you are working in `($HOME)/PRSice`
 
 ## Binary Traits
 For binary traits, you can use the following command
 <pre>
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice \
+--prsice ./PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --thread 1 \
@@ -45,7 +45,7 @@ Rscript PRSice.R --dir . \
 For quantitative traits, you can use
 <pre>
 Rscript PRSice.R --dir . \
---prsice ./bin/PRSice \
+--prsice ./PRSice \
 --base TOY_BASE_GWAS.assoc \
 --target TOY_TARGET_DATA \
 --thread 1 \
