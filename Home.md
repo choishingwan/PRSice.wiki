@@ -12,14 +12,14 @@ Some of the features include:
 8. Empirical P-values output (not subject to over-fitting)
 9. PRSet: function for calculating PRS across pathways / gene sets (user list option)
 
-# Executable downloads [![Build Status](https://travis-ci.org/choishingwan/PRSice.svg?branch=beta_testing)](https://travis-ci.org/choishingwan/PRSice)
+# Executable downloads 
 | Operating System | Link |
 | -----------------|:----:|
-| Linux 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_linux.bugfix.20171116.zip) |
+| Linux 64-bit | [v2.1.0.beta](https://github.com/choishingwan/PRSice/releases/download/2.1.0.beta/PRSice_linux.zip) |
 | Linux 32-bit | download |
-| OS X 64-bit | [v2.0.14.beta](https://github.com/choishingwan/PRSice/releases/download/2.0.14.beta/PRSice_mac.bugfix.20171116.zip) |
+| OS X 64-bit | [v2.1.0.beta](https://github.com/choishingwan/PRSice/releases/download/2.1.0.beta/PRSice_mac.zip) |
+| Windows 64-bit | [v2.1.0.beta](https://github.com/choishingwan/PRSice/releases/download/2.1.0.beta/PRSice_win64.zip) |
 
-*Note: PRSice-2 does not currently support Windows (to appear soon).*
 *Note: PRSice-2 is currently under open beta*
 
 ## R Packages Requirements
