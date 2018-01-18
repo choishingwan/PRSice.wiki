@@ -1,4 +1,4 @@
-# Content
+# Content [![Build Status](https://travis-ci.org/choishingwan/PRSice.svg?branch=beta_testing)](https://travis-ci.org/choishingwan/PRSice)
 1. [Development Decisions](#development-decisions)
 
 1. [Prerequisites](#prerequisites)
