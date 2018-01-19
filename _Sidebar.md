@@ -18,3 +18,5 @@
 # Developers
 1. [[For Developers | For Developers]]
 
+# Misc
+1. [[Additional Steps for MAC and Window users | Additional Steps for MAC and Window users]]
