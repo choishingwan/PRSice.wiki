@@ -15,8 +15,10 @@
 # Input Data
 ## Base Dataset
 Base (i.e. GWAS) data must be provided as a whitespace delimited file containing association analysis results for SNPs on the base phenotype.
+PRSice has no problem reading in a gzipped base file.
+ 
 If you are using output from PLINK, then please make sure there is a column for the effect allele (A1) and specify it with `--A1` option.
-On the other hand, if you are using another form of output, then you can provide the column headers using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options (or else change the headers in the file directly).
+On the other hand, if you are using another form of output, then you can provide the column headers using the `--chr`, `--A1`, `--A2`, `--stat`, `--snp`, `--bp`, `--se`, `--pvalue` options 
 > For PRSice to run, the base file must contain the effect allele (--A1), effect size estimates (--stat), p-value for association (--pvalue), and the snp id (--snp).
 
 If the input file does not contain a column header, then you can specify the column using their index (start counting from 0) with the `--index` flag.
@@ -52,45 +54,51 @@ If an imputation info score or the minor allele frequencies (MAF) are also inclu
 *--info-base \<Info Name\>,\<Info Threshold\>* and *--maf-base \<MAF Name\>,\<MAF Threshold\>* to filter
 SNPs based on their INFO score and MAF respectively.
 
+For binary trait base file, you can also filter the MAF according the the case and control separately using *--maf-base \<MAF Name for Control\>,\<MAF Threshold for Control\>:\<MAF Name for Case\>,\<MAF Threshold for Case\>*
+
 By default, PRSice will look for the following column names automatically from your base file header if *--index* was not provided:
 > CHR, BP, A1, A2, SNP, P, INFO, SE (case sensitive) and OR / BETA (case insensitive)
 
 If you don't want the specific column to be included e.g. You don't want to perform info score filtering but your file contains an
-INFO column, you can specify a random string for the column input (Make sure this string does not appears in your column header).
-PRSice will ignore any columns that were not found in your file (e.g. If you specified *--A2 B* but none of your column header is *B*,
-  then PRSice will treat it as if no *A2* information is presented)
+INFO column, you can use *--no-default* to disable all the defaults of PRSice.
+PRSice will ignore any columns that were not found in your file (e.g. If you specified *--A2 B* but none of your column header is *B*,  de34then PRSice will treat it as if no *A2* information is presented)
 
 
 ## Target Dataset
 Currently we support two different formats
 ### PLINK Binary
-A target dataset in PLINK binary format must consist of three files: **.bed**, **.bim**, and a **.fam** file - where bed contains the compressed genotype data, bim contains the SNP information and fam contains the family information.
+A target dataset in PLINK binary format must consist of three files: **.bed**, **.bim**, and a **.fam** file - where bed contains the compressed genotype data, bim contains the SNP information and fam contains the family information. Currently we only support a SNP major PLINK input (default output of the latest PLINK program).
 
-The **.bed** and **.bim** file must have the same prefix. Currently we only support a SNP major PLINK input.
+The **.bed** and **.bim** file must have the same prefix.
 
-If you want to use a **.fam** file have a different prefix from the **.bed** and **.bim** file, you can do
+If you want to use a **.fam** file with a different prefix from the **.bed** and **.bim** file, you can do
 ```
---target \<bim bed prefix\>,\<fam file\>
+--target <bim bed prefix>,<fam file>
 ```
-*WARNING: You MUST ensure the fam file contains the correct number of samples as that will cause huge problem when reading the binary file*
+*WARNING: You MUST ensure the fam file contains the correct number of samples*
 
 Missing phenotype data can be coded as NA, or -9 for binary traits and NA for quantitative traits.
 >NOTE: -9 will NOT be considered as missing for quantitative traits
 
 If your binary file is separated into individual chromosomes, then you can place an # in place of the chromosome number.
 PRSice will automatically substitute # with 1-22
+
 i.e. If your files are chr1.<bed|bim|fam>,chr2.<bed|bim|fam>,...,chr22.<bed|bim|fam>, just use
 ```
 --target chr#
 ```
-(We don't do the substitution if an external fam file is provided as all chromosome should
-have the same fam file. Just use the fam file from either one of the chromosome is ok)
+(We don't do the substitution to the fam file if an external fam file is provided. This is because all chromosome should have the same fam file. fam file from any of the chromosome should be ok)
 
 ### BGEN
-We also support BGEN v1.2, you simply add `--type bgen` to your PRSice command
+We also support BGEN v1.2. To specify a BGEN file, you simply add `--type bgen` or `--ld-type bgen` to your PRSice command
 
 As BGEN does not store the phenotype information and sometime not even the sample ID, you **must** provide
-a phenotype file (`--pheno-file`) for PRSice to run (Yes, even for `--no-regress`, we might loosen this requirement later on).
+a phenotype file (`--pheno-file`) for PRSice to run. Or you can provide a sample file using 
+```
+--target <bgen prefix>,<sample file>
+```
+
+> NOTE: We will still require this sample file even if you are doing `--no-regress` as we do want the sample ID.  we might loosen this requirement later on.
 
 With BGEN, a number of other PRSice options become effective:
 - `--hard`: Normally, with BGEN format, we will calculate the PRS using the dosage information.
@@ -106,13 +114,27 @@ to improve the LD estimation for clumping.
 
 The LD reference follows the same notion as the target dataset. Simply use
 ```
---ld \<LD refernce\>
+--ld <LD refernce>
 ```
 to specify your LD reference panel file and `--ld-type` to specify the format
 
-When an LD reference file is not provided and `--no-clump` was not specified, the target file
+When a LD reference file is not provided and `--no-clump` was not specified, the target file
 will be used as the LD reference panel
-*Note: If the LD reference panel is in bgen format, then it will always be hard coded when estimating the LD*
+
+An important behaviour of PRSice is that any parameters with the `--ld` prefix will only work on the file specified by the `--ld` parameter. 
+That is, if a LD reference file is not provided, none of the `--ld-*` options will be used. 
+If you would like to apply a different filtering to the target file when using it as the reference panel, you will need to provide that target file separately to the `--ld` parameter
+
+*Note: If the LD reference panel is in BGEN format, then it will always be hard coded when estimating the LD*
+
+# Clumping
+By default, PRSice will perform Clumping to remove SNPs that are in LD with each other. 
+Similar to PLINK, the r<sup>2</sup> values computed by PRSice are based on maximum likelihood haplotype frequency estimates. 
+We do not differentiate case and control when we calculate the r<sup>2</sup>. 
+You can force r<sup>2</sup> calculation in control using the `--ld` and `--ld-keep`/`--ld-remove` options
+
+You can change the value using `--clump-kb`, `--clump-r2` and `--clump-p` option. 
+Or you can disable clumping altogether using `--no-clump`
 
 # Output of Results
 ## Figures
