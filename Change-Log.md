@@ -10,7 +10,7 @@ compared to previous version:
 
 1. Parameter now starts with `--` or `-`. e.g. previous you can specify the base file as `base base_file`, now you will have to write `--base base_file` instead.
 2. `.` in parameters are changed to `-` instead. e.g. `binary.target` becomes `binary-target`
-3. Parameters that take only a single **T** or **F** is now treated as a flag. For example, *fastscore T* is now replaced by *--fastscore*, where the use of *--fastscore* will set fastscore to T. Some other examples includes *--beta* and *--all*.
+3. Parameters that take only a single **T** or **F** is now treated as a flag. For example, *fastscore T* is now replaced by *--fastscore*, where the use of *--fastscore* will set fastscore to T. Some other examples includes *--beta* and *--all-score*.
 4. We now follow the default of PLINK. All file should contain both `FID` and `IID` information. You can return to the behaviour of old PRSice using the *--ignore-fid* option.
 5. Some parameter's name was changed. i.e. *covary*, *user.covariate.file*, *covariates* are now replaced by *--cov-file* *--cov-col*. *pheno.header* is replaced by *--pheno-col*
 6. We currently filter out the Sex chromosome from the analysis due to the added complexity of handling haploid chromosomes
@@ -20,14 +20,17 @@ compared to previous version:
 
 1. PRSet - Pathway / Gene Set based PRS analysis tool
 2. We now support the [bgen v1.2](http://www.well.ox.ac.uk/~gav/bgen_format/) format. You just need to add *--type bgen* to your command
-3. Allow for *--keep* or *--remove* of samples directly. You can also select samples on the LD reference file by using *--keep-ld* or *--remove-ld*
+3. Allow for *--keep* or *--remove* of samples directly. You can also select samples on the LD reference file by using *--ld-keep* or *--ld-remove*
 4. Also allow for *--exclude* or *--extract* to select SNPs directly
 5. The list of SNPs used for the construction of the best PRS can be obtained using *--print-snp*
 6. Empirical p-value, accounting for multiple testing and over-fitting, can be obtained using *--perm*
 7. Ascertainment bias can now be adjusted using *--prevalence* option
-8. A extra quantile containing specific samples can be formed using *--quant-extract*
+8. A extra quantile containing specific samples can be formed using *--quant-extract* (Only possible for quantitative traits and/or for cross trait analysis)
 9. More flexible file input (specify different column names for base file)
 10. Allow specification of different genetic models (v2.0.14.beta) 
+11. Allow direct SNP filtering of target data (v2.1.0.beta)
+12. Allow different PRS to be calculated (v2.1.0.beta)
+13. Directly read in GZ base files (v2.1.0.beta)
 
 # Depreciated Features
 
@@ -53,6 +56,14 @@ done
 6. Did not implement the *mend.score* feature
 
 # Update Log
+## 19/1/2018
+* Released v2.1.0.beta, the first major update of PRSice
+* Add in SNP filtering function
+* Can now read gz base file
+* Allow different type of PRS to be calculated
+* Replace clumping algorithm by the PLINK clumping algorithm to avoid random glibc error caused by memory problem
+* Rename some parameters
+
 ## 27/10/2017
 * Released v2.0.14.beta
 * Now include support for multiple different genetic model
