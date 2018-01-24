@@ -441,7 +441,7 @@ the PRSice binary
     first column of most file will be assume to
     be IID instead of FID
 
-- **--logit_perm**
+- **--logit-perm**
 
   When performing permutation, still use logistic
   regression instead of linear regression. This
