@@ -1,3 +1,10 @@
+# PLEASE READ
+We have now got a new document page [here](http://prsice.readthedocs.io/en/latest/)
+and we will slowly phase out our wiki page once we have iron out the new document's language and content
+
+
+
+
 # PRSice-2: Polygenic Risk Score software
 PRSice (pronounced 'precise') is a Polygenic Risk Score software for calculating, applying, evaluating and plotting the results of polygenic risk scores (PRS) analyses.
 Some of the features include:
